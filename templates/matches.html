@@ -1,0 +1,63 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Matches</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+        }
+
+        h1 {
+            margin-bottom: 10px;
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 100%;
+        }
+
+        th, td {
+            border: 1px solid #444;
+            padding: 8px 12px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f2f2f2;
+        }
+    </style>
+</head>
+<body>
+    <h1>Matches</h1>
+
+    <table>
+        <tr>
+            <th>Match ID</th>
+            <th>World Cup ID</th>
+            <th>Home Team ID</th>
+            <th>Away Team ID</th>
+            <th>Home Score</th>
+            <th>Away Score</th>
+            <th>Location</th>
+            <th>Stage</th>
+        </tr>
+
+        {% for row in rows %}
+        <tr>
+            <td>{{ row["match_id"] }}</td>
+            <td>{{ row["world_cup_id"] }}</td>
+            <td>{{ row["home_team_id"] }}</td>
+            <td>{{ row["away_team_id"] }}</td>
+            <td>{{ row["home_score"] }}</td>
+            <td>{{ row["away_score"] }}</td>
+            <td>{{ row["match_location"] }}</td>
+            <td>{{ row["match_stage"] }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+</body>
+</html>

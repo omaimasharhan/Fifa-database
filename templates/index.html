@@ -1,0 +1,28 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>FIFA World Cup Database</title>
+</head>
+<body>
+
+    <h1>FIFA World Cup Database</h1>
+    <p>Explore teams, players, matches, and World Cup tournaments.</p>
+
+    <h2>Database Overview</h2>
+
+    <ul>
+        <li>Teams: {{ teams|length }}</li>
+        <li>Players: {{ players|length }}</li>
+        <li>Matches: {{ matches|length }}</li>
+        <li>World Cups: {{ world_cups|length }}</li>
+
+        <li><a href="/players">View Players</a></li>
+        <li><a href="/teams">View Teams</a></li>
+        <li><a href="/matches">View Matches</a></li>
+        <li><a href="/playerstat">View Player Statistics</a></li>
+        <li><a href="/worldcup">View World Cup Tournaments</a></li>
+    </ul>
+
+</body>
+</html>

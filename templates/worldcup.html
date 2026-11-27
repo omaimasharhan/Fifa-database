@@ -1,0 +1,55 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>World Cup Tournaments</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+        }
+
+        h1 {
+            margin-bottom: 10px;
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 50%;
+        }
+
+        th, td {
+            border: 1px solid #444;
+            padding: 8px 12px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f2f2f2;
+        }
+    </style>
+</head>
+<body>
+    <h1>World Cup Tournaments</h1>
+
+    <table>
+        <tr>
+            <th>World Cup ID</th>
+            <th>Year</th>
+            <th>Host Country</th>
+            <th>Winner Team ID</th>
+        </tr>
+
+        {% for row in rows %}
+        <tr>
+            <td>{{ row["world_cup_id"] }}</td>
+            <td>{{ row["worldcup_year"] }}</td>
+            <td>{{ row["host_country"] }}</td>
+            <td>{{ row["winner_team_id"] }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+</body>
+</html>

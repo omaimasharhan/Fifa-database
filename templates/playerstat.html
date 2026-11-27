@@ -1,0 +1,57 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Player Statistics</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            border: 1px solid black;
+            padding: 8px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f2f2f2;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Player Statistics</h1>
+
+    <table>
+        <tr>
+            <th>Player ID</th>
+            <th>Player Name</th>
+            <th>World Cup Year</th>
+            <th>Goals</th>
+            <th>Assists</th>
+            <th>Appearances</th>
+        </tr>
+
+        {% for row in rows %}
+        <tr>
+            <td>{{ row["player_id"] }}</td>
+            <td>{{ row["first_name"] }} {{ row["last_name"] }}</td>
+            <td>{{ row["year"] }}</td>
+            <td>{{ row["goals"] }}</td>
+            <td>{{ row["assists"] }}</td>
+            <td>{{ row["appearances"] }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <p><a href="/">Back to Home</a></p>
+
+</body>
+</html>

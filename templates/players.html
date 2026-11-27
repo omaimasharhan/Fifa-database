@@ -1,0 +1,63 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Players</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+        }
+
+        h1 {
+            margin-bottom: 10px;
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 100%;
+        }
+
+        th, td {
+            border: 1px solid #444;
+            padding: 8px 12px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f2f2f2;
+        }
+    </style>
+</head>
+<body>
+    <h1>Players</h1>
+
+    <table>
+        <tr>
+            <th>Player ID</th>
+            <th>Team ID</th>
+            <th>First Name</th>
+            <th>Last Name</th>
+            <th>Position</th>
+            <th>Height</th>
+            <th>Date of Birth</th>
+        </tr>
+
+        {% for row in rows %}
+        <tr>
+            <td>{{ row["player_id"] }}</td>
+            <td>{{ row["team_id"] }}</td>
+            <td>{{ row["first_name"] }}</td>
+            <td>{{ row["last_name"] }}</td>
+            <td>{{ row["player_position"] }}</td>
+            <td>{{ row["height_cm"] }}</td>
+            <td>{{ row["date_of_birth"] }}</td>
+           
+
+        </tr>
+        {% endfor %}
+    </table>
+
+</body>
+</html>
