@@ -6,6 +6,29 @@ app = Flask(__name__)
 
 DATABASE = "fifa.db"
 
+# Flag code mapping
+flag_codes = {
+    "USA": "us", "MEX": "mx", "CAN": "ca", "ARG": "ar", "BRA": "br",
+    "COL": "co", "ECU": "ec", "PAR": "py", "URU": "uy", "CHL": "cl",
+    "BOL": "bo", "PER": "pe", "CRI": "cr", "CUB": "cu", "HAI": "ht",
+    "HND": "hn", "SLV": "sv", "PAN": "pa", "JAM": "jm", "TTO": "tt",
+    "CUW": "cw", "AUT": "at", "BEL": "be", "BIH": "ba", "CRO": "hr",
+    "CZE": "cz", "DNK": "dk", "ENG": "gb-eng", "FRA": "fr", "GER": "de",
+    "GRC": "gr", "HUN": "hu", "ISL": "is", "ITA": "it", "NED": "nl",
+    "NOR": "no", "POL": "pl", "POR": "pt", "IRL": "ie", "ROU": "ro",
+    "RUS": "ru", "SCO": "gb-sct", "SRB": "rs", "SVK": "sk", "SVN": "si",
+    "ESP": "es", "SWE": "se", "SUI": "ch", "TUR": "tr", "UKR": "ua",
+    "WAL": "gb-wls", "NIR": "gb-nir", "ALG": "dz", "AGO": "ao", "CMR": "cm",
+    "CPV": "cv", "COD": "cd", "CIV": "ci", "EGY": "eg", "GHA": "gh",
+    "MAR": "ma", "NGA": "ng", "SEN": "sn", "RSA": "za", "TUN": "tn",
+    "TGO": "tg", "AUS": "au", "CHN": "cn", "IRN": "ir", "IRQ": "iq",
+    "JPN": "jp", "JOR": "jo", "KOR": "kr", "PRK": "kp", "KSA": "sa",
+    "QAT": "qa", "ARE": "ae", "UZB": "uz", "ISR": "il", "NZL": "nz",
+    "URS": "su", "YUG": "rs", "TCH": "cz", "DDR": "de", "FRG": "de",
+    "ZAI": "cd", "INP": "id", "SCG": "rs", "KWT": "kw", "BGR": "bg",
+    "DEU": "de", "CSK": "cz"
+
+}
 
 def get_db_connection():
     conn = sqlite3.connect(DATABASE)
@@ -77,17 +100,26 @@ def players():
     return render_template("players.html", rows=rows)
 
 
+
 @app.route("/teams")
 def teams():
     conn = get_db_connection()
 
-    rows = conn.execute("""
-        SELECT * FROM Team
-    """).fetchall()
-
+    rows = conn.execute("""SELECT * FROM Team""").fetchall()
     conn.close()
 
-    return render_template("teams.html", rows=rows)
+    #display team flags
+    team_flags = []
+
+    for team in rows:
+        code = team["fifa_code"]
+
+        team_flags.append({
+            "team": team,
+            "flag": flag_codes.get(code)  # Returns None if no flag exists
+        })
+
+    return render_template("teams.html", teams=team_flags)
 
 
 @app.route("/matches")

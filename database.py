@@ -25,68 +25,157 @@ def insert_sample_data():
     conn = get_db_connection()
     cursor = conn.cursor()
 
-    # 1. Insert 2026 World Cup
-    cursor.execute("""
-        INSERT OR IGNORE INTO WorldCup
-        (worldcup_year, host_country, winner_team_id)
-        VALUES (2026, 'United States, Canada, Mexico', NULL)
-    """)
+    # 1. Import historical men's World Cups
+    tournaments = pd.read_csv("data/historical/tournaments.csv")
 
-    world_cup_id = cursor.execute("""
-        SELECT world_cup_id
-        FROM WorldCup
-        WHERE worldcup_year = 2026
-    """).fetchone()["world_cup_id"]
+    tournaments = tournaments[
+        tournaments["tournament_name"].str.contains("Men's", na=False)
+    ]
+
+    for _, tournament in tournaments.iterrows():
+
+        year = int(tournament["year"])
+        host_country = tournament["host_country"]
+        winner = tournament["winner"]
+
+        # Find the winner's team_id
+        team = cursor.execute("""
+            SELECT team_id
+            FROM Team
+            WHERE team_name = ?
+        """, (winner,)).fetchone()
+
+        winner_team_id = team["team_id"] if team else None
+
+        # Insert the World Cup
+        cursor.execute("""
+            INSERT OR IGNORE INTO WorldCup
+            (worldcup_year, host_country, winner_team_id)
+            VALUES (?, ?, ?)
+        """, (year, host_country, winner_team_id))
+
+        # Get the World Cup ID
+        world_cup_id = cursor.execute("""
+            SELECT world_cup_id
+            FROM WorldCup
+            WHERE worldcup_year = ?
+        """, (year,)).fetchone()["world_cup_id"]
+
+
 
     # 2. Import teams
-    teams = pd.read_csv("data/teams.csv")
+
+    teams = pd.read_csv("data/historical/teams.csv")
+
+    teams = teams[teams["mens_team"] == 1]
 
     for _, team in teams.iterrows():
         cursor.execute("""
             INSERT OR IGNORE INTO Team
-            (team_id, team_name, fifa_code,
+            (team_name, fifa_code,
              confederation, fifa_ranking)
-            VALUES (?, ?, ?, ?, ?)
+            VALUES (?, ?, ?, ?)
         """, (
-            int(team["team_id"]),
             team["team_name"],
-            team.get("fifa_code"),
+            team.get("team_code"),
             team.get("confederation"),
-            team.get("fifa_ranking_pre_tournament")
+            None
         ))
 
 
-    # 3. Import players
-    players = pd.read_csv("data/squads_and_players.csv")
+    #3. Import players
+    players = pd.read_csv("data/historical/players.csv")
+    squads = pd.read_csv("data/historical/squads.csv")
+
+    players = players[players["female"] == 0]
+
+    mens_tournament_ids = tournaments["tournament_id"].tolist()
+
+    squads = squads[
+        squads["tournament_id"].isin(mens_tournament_ids)
+    ]
 
     for _, player in players.iterrows():
 
-        # Separate first and last names
-        names = str(player["player_name"]).strip().rsplit(" ", 1)
+        player_squad = squads[
+            squads["player_id"] == player["player_id"]
+        ]
 
-        first_name = names[0]
-        last_name = names[1] if len(names) > 1 else ""
+        if player_squad.empty:
+            continue
 
-        height = player.get("height_cm")
-        dob = player.get("date_of_birth")
+        team_name = player_squad.iloc[0]["team_name"]
+
+        team = cursor.execute("""
+            SELECT team_id
+            FROM Team
+            WHERE team_name = ?
+        """, (team_name,)).fetchone()
+
+        if team is None:
+            continue
+
+        if player["goal_keeper"]:
+            position = "Goalkeeper"
+        elif player["defender"]:
+            position = "Defender"
+        elif player["midfielder"]:
+            position = "Midfielder"
+        elif player["forward"]:
+            position = "Forward"
+        else:
+            position = None
+
+
+        existing_player = cursor.execute("""
+            SELECT player_id
+            FROM Player
+            WHERE first_name = ?
+            AND last_name = ?
+            AND date_of_birth = ?
+        """, (
+            player["given_name"],
+            player["family_name"],
+            player["birth_date"]
+        )).fetchone()
+
+        if existing_player:
+            continue
 
         cursor.execute("""
-            INSERT OR IGNORE INTO Player
-            (player_id, team_id, first_name, last_name,
-             height_cm, player_position, date_of_birth)
-            VALUES (?, ?, ?, ?, ?, ?, ?)
+            INSERT INTO Player
+            (team_id, first_name, last_name, height_cm,
+            player_position, date_of_birth)
+            VALUES (?, ?, ?, ?, ?, ?)
         """, (
-            int(player["player_id"]),
-            int(player["team_id"]),
-            first_name,
-            last_name,
-            None if pd.isna(height) else float(height),
-            player["position"],
-            None if pd.isna(dob) else str(dob)
-        ))
+            team["team_id"],
+            player["given_name"],
+            player["family_name"],
+            None,
+            position,
+            player["birth_date"]
+    ))
+
+
+
+        # cursor.execute("""
+        #     UPDATE Player
+        #     SET first_name = TRIM(
+        #         SUBSTR(first_name, 1, INSTR(first_name || ' ', ' ') - 1)
+        #     )
+        #     WHERE player_id IN (
+        #         SELECT PlayerStatistic.player_id
+        #         FROM PlayerStatistic
+        #         JOIN WorldCup
+        #         ON PlayerStatistic.world_cup_id = WorldCup.world_cup_id
+        #         WHERE WorldCup.worldcup_year = 2026
+        #     )
+        # """)
+        
+
 
     # 4. Import player statistics
-    player_stats = pd.read_csv("data/player_stats.csv")
+    player_stats = pd.read_csv("data/2026/player_stats.csv")
 
     for _, stat in player_stats.iterrows():
         goals = pd.to_numeric(stat["goals"], errors="coerce")
@@ -107,8 +196,8 @@ def insert_sample_data():
 
 
     # 5. Import matches
-    matches = pd.read_csv("data/matches.csv")
-    detailed_matches = pd.read_csv("data/matches_detailed.csv")
+    matches = pd.read_csv("data/2026/matches.csv")
+    detailed_matches = pd.read_csv("data/2026/matches_detailed.csv")
 
     # Get stadium and stage names using match_id
     matches = matches.merge(

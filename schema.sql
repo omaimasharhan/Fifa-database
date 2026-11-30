@@ -51,3 +51,5 @@ CREATE TABLE IF NOT EXISTS PlayerStatistic (
     FOREIGN KEY (player_id) REFERENCES Player(player_id),
     FOREIGN KEY (world_cup_id) REFERENCES WorldCup(world_cup_id)
 );
+
+
