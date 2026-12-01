@@ -81,12 +81,53 @@ def worldcup():
     conn = get_db_connection()
 
     rows = conn.execute("""
-        SELECT * FROM WorldCup
+        SELECT WorldCup.*,
+               Team.team_name AS winner_name
+        FROM WorldCup
+        LEFT JOIN Team
+        ON WorldCup.winner_team_id = Team.team_id
+        ORDER BY WorldCup.worldcup_year DESC
     """).fetchall()
 
     conn.close()
 
     return render_template("worldcup.html", rows=rows)
+@app.route("/worldcup/<int:year>")
+def tournament_details(year):
+    conn = get_db_connection()
+
+    tournament = conn.execute("""
+        SELECT WorldCup.*,
+               Team.team_name AS winner_name
+        FROM WorldCup
+        LEFT JOIN Team
+        ON WorldCup.winner_team_id = Team.team_id
+        WHERE WorldCup.worldcup_year = ?
+    """, (year,)).fetchone()
+
+    if tournament is None:
+        conn.close()
+        return "Tournament not found", 404
+
+    matches = conn.execute("""
+        SELECT Match.*,
+               home.team_name AS home_team,
+               away.team_name AS away_team
+        FROM Match
+        JOIN Team AS home
+        ON Match.home_team_id = home.team_id
+        JOIN Team AS away
+        ON Match.away_team_id = away.team_id
+        WHERE Match.world_cup_id = ?
+    """, (tournament["world_cup_id"],)).fetchall()
+
+    conn.close()
+
+    return render_template(
+        "tournament_details.html",
+        tournament=tournament,
+        matches=matches
+    )
 
 
 @app.route("/players")

@@ -1,0 +1,138 @@
+/* Main details container */
+.details-container {
+    width: 90%;
+    max-width: 1400px;
+    margin: 30px auto;
+    flex: 1;
+}
+
+/* Back button */
+.back-button {
+    display: inline-block;
+    color: #D4AF37;
+    text-decoration: none;
+    border: 1px solid #D4AF37;
+    border-radius: 8px;
+    padding: 12px 20px;
+    margin-bottom: 25px;
+    transition: 0.2s;
+}
+
+.back-button:hover {
+    background-color: #D4AF37;
+    color: #031322;
+}
+
+/* Section headings */
+.section-title {
+    color: #D4AF37;
+    font-size: 26px;
+    margin: 25px 0;
+}
+
+/* Tournament overview cards */
+.overview-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+    margin-bottom: 40px;
+}
+
+.overview-card {
+    background-color: #081b2b;
+    border: 1px solid #263849;
+    border-radius: 12px;
+    padding: 25px;
+    text-align: center;
+    transition: 0.2s;
+}
+
+.overview-card:hover {
+    border-color: #D4AF37;
+    transform: translateY(-4px);
+}
+
+.overview-icon {
+    font-size: 36px;
+    margin-bottom: 15px;
+}
+
+.overview-card h3 {
+    color: #9CAAB8;
+    font-size: 15px;
+    margin-bottom: 12px;
+}
+
+.overview-card p {
+    color: #D4AF37;
+    font-size: 24px;
+    font-weight: bold;
+    margin: 0;
+}
+
+/* Matches table */
+.match-table-container {
+    overflow-x: auto;
+    border: 1px solid #263849;
+    border-radius: 12px;
+    margin-bottom: 40px;
+}
+
+.match-table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #081b2b;
+    color: white;
+}
+
+.match-table th {
+    background-color: #102436;
+    color: #D4AF37;
+    padding: 18px;
+    text-align: center;
+    border-bottom: 1px solid #344657;
+}
+
+.match-table td {
+    padding: 16px;
+    text-align: center;
+    border-bottom: 1px solid #263849;
+    background-color: transparent;
+    color: white;
+}
+
+.match-table tbody tr:nth-child(even) {
+    background-color: #0D2233;
+}
+
+.match-table tbody tr:hover {
+    background-color: #193247;
+}
+
+.match-table .match-score {
+    color: #D4AF37;
+    font-size: 18px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+/* Responsive layout */
+@media (max-width: 900px) {
+    .overview-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 500px) {
+    .overview-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .overview-card {
+        padding: 15px;
+    }
+
+    .section-title {
+        font-size: 22px;
+    }
+}

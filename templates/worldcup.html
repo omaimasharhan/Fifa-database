@@ -1,55 +1,409 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>World Cup Tournaments</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            margin: 40px;
-        }
 
-        h1 {
-            margin-bottom: 10px;
-        }
-
-        table {
-            border-collapse: collapse;
-            width: 50%;
-        }
-
-        th, td {
-            border: 1px solid #444;
-            padding: 8px 12px;
-            text-align: left;
-        }
-
-        th {
-            background-color: #f2f2f2;
-        }
-    </style>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='tournaments.css') }}">
 </head>
+
 <body>
-    <h1>World Cup Tournaments</h1>
 
-    <table>
-        <tr>
-            <th>World Cup ID</th>
-            <th>Year</th>
-            <th>Host Country</th>
-            <th>Winner Team ID</th>
-        </tr>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <a href="/" class="logo">🏆 FIFA World Cup</a>
 
-        {% for row in rows %}
-        <tr>
-            <td>{{ row["world_cup_id"] }}</td>
-            <td>{{ row["worldcup_year"] }}</td>
-            <td>{{ row["host_country"] }}</td>
-            <td>{{ row["winner_team_id"] }}</td>
-        </tr>
-        {% endfor %}
-    </table>
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/worldcup" style="color: #D4AF37;">Tournaments</a>
+            <a href="/teams">Teams</a>
+            <a href="/players">Players</a>
+            <a href="/matches">Matches</a>
+            <a href="/playerstat">Statistics</a>
+        </div>
+    </nav>
+
+    <!-- Stadium Banner -->
+    <section class="banner">
+
+        <img src="{{ url_for('static', filename='images/teamPage.png') }}"
+             alt="World Cup Stadium">
+
+        <div class="banner-text">
+            <h1>WORLD CUP TOURNAMENTS</h1>
+            <p>Explore the history, host nations and champions</p>
+            <p>of the world's greatest football tournament.</p>
+        </div>
+
+    </section>
+
+    <!-- Main Layout -->
+    <div class="tournament-layout">
+
+        <!-- Filter Sidebar -->
+        <aside class="filter-panel">
+
+            <h2>Filters</h2>
+
+            <label for="decade">Decade</label>
+
+            <select id="decade">
+                <option value="">All Decades</option>
+
+                {% for decade in range(1930, 2030, 10) %}
+                <option value="{{ decade }}">{{ decade }}s</option>
+                {% endfor %}
+            </select>
+
+            <label for="host">Host Country</label>
+
+            <select id="host">
+                <option value="">All Countries</option>
+
+                {% for host in rows | map(attribute='host_country') | unique | sort %}
+                <option value="{{ host }}">{{ host }}</option>
+                {% endfor %}
+            </select>
+
+            <label for="winner">Champion</label>
+
+            <select id="winner">
+                <option value="">All Champions</option>
+
+                {% for winner in rows | map(attribute='winner_name') | reject('none') | unique | sort %}
+                <option value="{{ winner }}">{{ winner }}</option>
+                {% endfor %}
+            </select>
+
+            <button type="button" id="applyFilters">
+                Apply Filters
+            </button>
+
+            <button type="button" id="clearFilters" class="clear-button">
+                Clear Filters
+            </button>
+
+        </aside>
+
+        <!-- Tournament Section -->
+        <section class="tournament-content">
+
+            <!-- Search Bar -->
+            <div class="search-bar">
+
+                <input type="search"
+                       id="searchInput"
+                       placeholder="Search tournaments...">
+
+                <span id="resultCount">
+                    {{ rows|length }} Tournaments
+                </span>
+
+            </div>
+
+            <!-- Country Flag Mapping -->
+            {% set flags = {
+                'United States': 'us',
+                'USA': 'us',
+                'Canada': 'ca',
+                'Mexico': 'mx',
+                'Qatar': 'qa',
+                'Russia': 'ru',
+                'Brazil': 'br',
+                'South Africa': 'za',
+                'Germany': 'de',
+                'West Germany': 'de',
+                'South Korea': 'kr',
+                'Korea Republic': 'kr',
+                'Korea': 'kr',
+                'Republic of Korea': 'kr',
+                'Korea DPR': 'kp',
+                'Japan': 'jp',
+                'France': 'fr',
+                'Italy': 'it',
+                'Spain': 'es',
+                'Argentina': 'ar',
+                'England': 'gb-eng',
+                'Chile': 'cl',
+                'Sweden': 'se',
+                'Switzerland': 'ch',
+                'Uruguay': 'uy'
+            } %}
+
+            <!-- Tournament Cards -->
+            <div class="tournaments-container">
+
+                {% for row in rows %}
+
+                    <div class="tournament-card"
+                        data-year="{{ row['worldcup_year'] }}"
+                        data-host="{{ row['host_country'] }}"
+                        data-winner="{{ row['winner_name'] or '' }}"
+                        onclick="window.location.href='/worldcup/{{ row['worldcup_year'] }}'"
+                        style="cursor: pointer;">
+
+                    <!-- Tournament Year -->
+                    <div class="tournament-year">
+                        {{ row["worldcup_year"] }}
+                    </div>
+
+                    <!-- Host Country Flags -->
+                    <div class="host-flag">
+
+                        {% for country in row["host_country"].replace(" and ", ",").split(",") %}
+
+                            {% set code = flags.get(country.strip()) %}
+
+                            {% if code %}
+
+                                <img src="https://flagcdn.com/w80/{{ code }}.png"
+                                     alt="{{ country.strip() }} flag"
+                                     title="{{ country.strip() }}">
+
+                            {% else %}
+
+                                <span>🌍</span>
+
+                            {% endif %}
+
+                        {% endfor %}
+
+                    </div>
+
+                    <!-- Host Country Name -->
+                    <div class="host-country">
+                        {{ row["host_country"] }}
+                    </div>
+
+                    <!-- Champion Section -->
+                    <div class="champion">
+
+                        <div class="champion-label">
+                            🏆 Champion
+                        </div>
+
+                        <div class="champion-name">
+
+                            {% set winner_code = flags.get(row["winner_name"]) %}
+
+                            {% if winner_code %}
+
+                                <img class="champion-flag"
+                                     src="https://flagcdn.com/w40/{{ winner_code }}.png"
+                                     alt="{{ row['winner_name'] }} flag">
+
+                            {% endif %}
+
+                            <span>
+                                {{ row["winner_name"] or "Not Recorded" }}
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                {% endfor %}
+
+            </div>
+
+            <!-- Pagination -->
+            <div class="pagination" id="pagination"></div>
+
+            <p id="pageInfo"
+            style="text-align: center; color: #9CAAB8;">
+            </p>
+
+
+            <!-- No Results Message -->
+            <p id="noResults"
+               style="display: none; text-align: center; padding: 40px; color: #9CAAB8;">
+                No tournaments found. Try another search or clear your filters.
+            </p>
+
+        </section>
+
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>FIFA World Cup Database | CSCI 39500</p>
+        <p>Developed by Sumaiya Ahona & Omaima Sharhan</p>
+    </footer>
+
+<script>
+    const searchInput = document.getElementById("searchInput");
+    const decadeFilter = document.getElementById("decade");
+    const hostFilter = document.getElementById("host");
+    const winnerFilter = document.getElementById("winner");
+
+    const cards = Array.from(
+        document.querySelectorAll(".tournament-card")
+    );
+
+    const resultCount = document.getElementById("resultCount");
+    const noResults = document.getElementById("noResults");
+    const pagination = document.getElementById("pagination");
+    const pageInfo = document.getElementById("pageInfo");
+
+    const itemsPerPage = 10;
+    let currentPage = 1;
+    let filteredCards = [...cards];
+
+    // Search and filter tournaments
+    function filterTournaments() {
+
+        const search = searchInput.value.toLowerCase().trim();
+        const decade = decadeFilter.value;
+        const host = hostFilter.value;
+        const winner = winnerFilter.value;
+
+        filteredCards = cards.filter(card => {
+
+            const year = Number(card.dataset.year);
+            const hostCountry = card.dataset.host;
+            const champion = card.dataset.winner;
+
+            const matchesSearch =
+                String(year).includes(search) ||
+                hostCountry.toLowerCase().includes(search) ||
+                champion.toLowerCase().includes(search);
+
+            const matchesDecade =
+                decade === "" ||
+                Math.floor(year / 10) * 10 === Number(decade);
+
+            const matchesHost =
+                host === "" || hostCountry === host;
+
+            const matchesWinner =
+                winner === "" || champion === winner;
+
+            return matchesSearch &&
+                   matchesDecade &&
+                   matchesHost &&
+                   matchesWinner;
+        });
+
+        currentPage = 1;
+        displayPage();
+    }
+
+    // Display tournaments for the current page
+    function displayPage() {
+
+        const total = filteredCards.length;
+
+        const start = (currentPage - 1) * itemsPerPage;
+        const end = Math.min(start + itemsPerPage, total);
+
+        cards.forEach(card => {
+            card.style.display = "none";
+        });
+
+        filteredCards.slice(start, end).forEach(card => {
+            card.style.display = "";
+        });
+
+        resultCount.textContent =
+            total + (total === 1 ? " Tournament" : " Tournaments");
+
+        noResults.style.display =
+            total === 0 ? "block" : "none";
+
+        pageInfo.textContent = total === 0
+            ? ""
+            : `Showing ${start + 1}–${end} of ${total} tournaments`;
+
+        createPagination();
+    }
+
+    // Create pagination buttons
+    function createPagination() {
+
+        pagination.innerHTML = "";
+
+        const totalPages = Math.ceil(
+            filteredCards.length / itemsPerPage
+        );
+
+        if (totalPages <= 1) {
+            return;
+        }
+
+        // Previous button
+        const previous = document.createElement("button");
+
+        previous.textContent = "‹";
+        previous.disabled = currentPage === 1;
+
+        previous.addEventListener("click", () => {
+            currentPage--;
+            displayPage();
+        });
+
+        pagination.appendChild(previous);
+
+        // Numbered page buttons
+        for (let i = 1; i <= totalPages; i++) {
+
+            const button = document.createElement("button");
+
+            button.textContent = i;
+
+            if (i === currentPage) {
+                button.classList.add("active");
+            }
+
+            button.addEventListener("click", () => {
+                currentPage = i;
+                displayPage();
+            });
+
+            pagination.appendChild(button);
+        }
+
+        // Next button
+        const next = document.createElement("button");
+
+        next.textContent = "›";
+        next.disabled = currentPage === totalPages;
+
+        next.addEventListener("click", () => {
+            currentPage++;
+            displayPage();
+        });
+
+        pagination.appendChild(next);
+    }
+
+    // Search automatically while typing
+    searchInput.addEventListener("input", filterTournaments);
+
+    // Apply filters
+    document.getElementById("applyFilters")
+        .addEventListener("click", filterTournaments);
+
+    // Clear filters
+    document.getElementById("clearFilters")
+        .addEventListener("click", function() {
+
+            searchInput.value = "";
+            decadeFilter.value = "";
+            hostFilter.value = "";
+            winnerFilter.value = "";
+
+            filterTournaments();
+        });
+
+    // Initialize the page
+    filterTournaments();
+
+</script>
 
 </body>
 </html>
