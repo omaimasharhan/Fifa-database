@@ -2,39 +2,45 @@
 html, body {
     margin: 0;
     padding: 0;
-    background-color: #031322;
+    background-color: #040d1f;
     color: white;
     font-family: Arial, sans-serif;
 }
 
 * {
     box-sizing: border-box;
+   
 }
 
 /* Stadium banner */
 .banner {
-    width: 100%;
-    height: 250px;
-    position: relative;
-    overflow: hidden;
+    width: 100vw;
+    margin-left: calc(50% - 50vw);
+    margin-right: calc(50% - 50vw);
+    padding-top: 0px;
+    border-radius: 0;
+    padding-bottom: 30px;
 }
 
 .banner img {
+    display: block;
     width: 100%;
-    height: 100%;
+    height: 380px;
     object-fit: cover;
+    object-position: 50% 80%;
+    padding-top: 0;
 }
 
 .banner-text {
     position: absolute;
-    top: 50%;
-    left: 6%;
+    top: 40%;
+    left: 3%;
     transform: translateY(-50%);
     color: white;
 }
 
 .banner-text h1 {
-    font-size: 48px;
+    font-size: 40px;
     margin: 0 0 15px;
     color: white;
 }
@@ -47,7 +53,7 @@ html, body {
 .tournament-layout {
     display: flex;
     gap: 25px;
-    padding: 30px;
+    padding: 10px;
     align-items: flex-start;
 }
 
@@ -55,7 +61,7 @@ html, body {
 .filter-panel {
     width: 250px;
     flex-shrink: 0;
-    background-color: #081b2b;
+    background-color: #06142eb1;
     border: 1px solid #263849;
     border-radius: 12px;
     padding: 20px;
@@ -76,7 +82,7 @@ html, body {
 .filter-panel select {
     width: 100%;
     padding: 12px;
-    background-color: #102436;
+    background-color: #040f23a0;
     color: white;
     border: 1px solid #344657;
     border-radius: 8px;
@@ -110,18 +116,20 @@ html, body {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 15px;
+    gap: 0px;
     margin-bottom: 25px;
 }
 
 .search-bar input {
     width: 60%;
     padding: 14px 20px;
-    background-color: #102436;
+    background-color: #06142eb1;
     color: white;
     border: 1px solid #344657;
     border-radius: 30px;
 }
+
+
 
 /* Tournament cards */
 .tournaments-container {
@@ -131,7 +139,7 @@ html, body {
 }
 
 .tournament-card {
-    background-color: #081b2b;
+    background-color: #06142eb1;
     border: 1px solid #263849;
     border-radius: 12px;
     padding: 20px 12px;
@@ -188,7 +196,7 @@ html, body {
 }
 
 .pagination button {
-    background-color: #102436;
+    background-color: #06142eb1;
     color: white;
     border: 1px solid #263849;
     border-radius: 8px;
@@ -320,7 +328,7 @@ html, body {
 
 /* Footer styling */
 footer {
-    background-color: #031322;
+    background-color: #040d1f;
     color: white;
     border-top: 1px solid #D4AF37;
     text-align: center;

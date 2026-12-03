@@ -1,6 +1,6 @@
 
 import sqlite3
-from flask import Flask, render_template
+from flask import Flask, render_template, jsonify
 
 app = Flask(__name__)
 
@@ -92,6 +92,8 @@ def worldcup():
     conn.close()
 
     return render_template("worldcup.html", rows=rows)
+
+
 @app.route("/worldcup/<int:year>")
 def tournament_details(year):
     conn = get_db_connection()
@@ -161,6 +163,8 @@ def teams():
         })
 
     return render_template("teams.html", teams=team_flags)
+
+
 
 
 @app.route("/matches")
