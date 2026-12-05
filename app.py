@@ -217,13 +217,29 @@ def matches():
     conn = get_db_connection()
 
     rows = conn.execute("""
-        SELECT * FROM Match
-        ORDER BY match_id
+        SELECT Match.*,
+               WorldCup.worldcup_year,
+               home.team_name AS home_team,
+               home.fifa_code AS home_code,
+               away.team_name AS away_team,
+               away.fifa_code AS away_code
+        FROM Match
+        LEFT JOIN WorldCup
+            ON Match.world_cup_id = WorldCup.world_cup_id
+        LEFT JOIN Team AS home
+            ON Match.home_team_id = home.team_id
+        LEFT JOIN Team AS away
+            ON Match.away_team_id = away.team_id
+        ORDER BY WorldCup.worldcup_year DESC, Match.match_id
     """).fetchall()
 
     conn.close()
 
-    return render_template("matches.html", rows=rows)
+    return render_template(
+        "matches.html",
+        rows=rows,
+        flag_codes=flag_codes
+    )
 
 @app.route("/playerstat")
 

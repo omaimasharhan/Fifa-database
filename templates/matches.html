@@ -3,61 +3,330 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Matches</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            margin: 40px;
-        }
-
-        h1 {
-            margin-bottom: 10px;
-        }
-
-        table {
-            border-collapse: collapse;
-            width: 100%;
-        }
-
-        th, td {
-            border: 1px solid #444;
-            padding: 8px 12px;
-            text-align: left;
-        }
-
-        th {
-            background-color: #f2f2f2;
-        }
-    </style>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>World Cup Matches</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='matches.css') }}">
 </head>
-<body>
-    <h1>Matches</h1>
 
-    <table>
-        <tr>
-            <th>Match ID</th>
-            <th>World Cup ID</th>
-            <th>Home Team ID</th>
-            <th>Away Team ID</th>
-            <th>Home Score</th>
-            <th>Away Score</th>
-            <th>Location</th>
-            <th>Stage</th>
-        </tr>
+<body>
+
+<nav class="navbar">
+    <a href="/" class="logo">🏆 FIFA World Cup</a>
+
+    <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="/worldcup">Tournaments</a>
+        <a href="/teams">Teams</a>
+        <a href="/players">Players</a>
+        <a href="/matches" style="color: #D4AF37;">Matches</a>
+        <a href="/playerstat">Statistics</a>
+    </div>
+</nav>
+
+<section class="banner">
+    <img src="{{ url_for('static', filename='images/teamPage.png') }}"
+         alt="World Cup Stadium">
+
+    <div class="banner-text">
+        <h1>WORLD CUP MATCHES</h1>
+        <p>Explore historic matches and unforgettable moments.</p>
+    </div>
+</section>
+
+<main class="matches-container">
+
+    <section class="match-summary">
+
+        <div class="summary-card">
+            <h2>{{ rows | length }}</h2>
+            <p>Total Matches</p>
+        </div>
+
+        <div class="summary-card">
+            <h2 id="tournamentTotal">0</h2>
+            <p>Tournaments</p>
+        </div>
+
+        <div class="summary-card">
+            <h2 id="teamTotal">0</h2>
+            <p>National Teams</p>
+        </div>
+
+    </section>
+
+    <section class="match-filters">
+
+        <input type="text" id="searchInput"
+               placeholder="Search by team name...">
+
+        <select id="yearFilter">
+            <option value="">All Years</option>
+        </select>
+
+        <select id="teamFilter">
+            <option value="">All Teams</option>
+        </select>
+
+        <select id="stageFilter">
+            <option value="">All Stages</option>
+        </select>
+
+        <button id="clearFilters">Clear Filters</button>
+
+    </section>
+
+    <div class="results-header">
+        <h2 id="matchCount">{{ rows | length }} Matches</h2>
+    </div>
+
+    <section class="matches-grid" id="matchesGrid">
 
         {% for row in rows %}
-        <tr>
-            <td>{{ row["match_id"] }}</td>
-            <td>{{ row["world_cup_id"] }}</td>
-            <td>{{ row["home_team_id"] }}</td>
-            <td>{{ row["away_team_id"] }}</td>
-            <td>{{ row["home_score"] }}</td>
-            <td>{{ row["away_score"] }}</td>
-            <td>{{ row["match_location"] }}</td>
-            <td>{{ row["match_stage"] }}</td>
-        </tr>
+
+        <article class="match-card"
+                 data-year="{{ row['worldcup_year'] or '' }}"
+                 data-home="{{ row['home_team'] or '' }}"
+                 data-away="{{ row['away_team'] or '' }}"
+                 data-stage="{{ row['match_stage'] or '' }}">
+
+            <div class="match-header">
+                <span class="match-year">
+                    {{ row['worldcup_year'] }} World Cup
+                </span>
+
+                <span class="match-stage">
+                    {{ row['match_stage'] or 'Not Recorded' }}
+                </span>
+            </div>
+
+            <div class="scoreboard">
+
+                <div class="match-team">
+                    {% set home_flag = flag_codes.get(row['home_code']) %}
+
+                    {% if home_flag %}
+                    <img src="https://flagcdn.com/w160/{{ home_flag }}.png"
+                         alt="{{ row['home_team'] }} flag"
+                         loading="lazy">
+                    {% endif %}
+
+                    <h3>{{ row['home_team'] or 'Unknown Team' }}</h3>
+                </div>
+
+                <div class="match-score">
+                    <h2>
+                        {{ row['home_score'] if row['home_score'] is not none else '–' }}
+                        :
+                        {{ row['away_score'] if row['away_score'] is not none else '–' }}
+                    </h2>
+
+                    <span>Recorded Score</span>
+                </div>
+
+                <div class="match-team">
+                    {% set away_flag = flag_codes.get(row['away_code']) %}
+
+                    {% if away_flag %}
+                    <img src="https://flagcdn.com/w160/{{ away_flag }}.png"
+                         alt="{{ row['away_team'] }} flag"
+                         loading="lazy">
+                    {% endif %}
+
+                    <h3>{{ row['away_team'] or 'Unknown Team' }}</h3>
+                </div>
+
+            </div>
+
+            <div class="match-location">
+                📍 {{ row['match_location'] or 'Location Not Recorded' }}
+            </div>
+
+        </article>
+
         {% endfor %}
-    </table>
+
+    </section>
+
+    <div id="noResults" class="no-results" hidden>
+        <h2>No matches found</h2>
+        <p>Try changing your search or filters.</p>
+    </div>
+
+    <div class="pagination" id="pagination"></div>
+    <p class="page-info" id="pageInfo"></p>
+
+</main>
+
+<footer>
+    <p>FIFA World Cup Database | CSCI 39500</p>
+    <p>Developed by Sumaiya Ahona & Omaima Sharhan</p>
+</footer>
+
+<script>
+
+    const cards = Array.from(document.querySelectorAll(".match-card"));
+
+    const searchInput = document.getElementById("searchInput");
+    const yearFilter = document.getElementById("yearFilter");
+    const teamFilter = document.getElementById("teamFilter");
+    const stageFilter = document.getElementById("stageFilter");
+
+    const years = new Set();
+    const teams = new Set();
+    const stages = new Set();
+
+    cards.forEach(card => {
+        if (card.dataset.year) years.add(card.dataset.year);
+        if (card.dataset.home) teams.add(card.dataset.home);
+        if (card.dataset.away) teams.add(card.dataset.away);
+        if (card.dataset.stage) stages.add(card.dataset.stage);
+    });
+
+    document.getElementById("tournamentTotal").textContent = years.size;
+    document.getElementById("teamTotal").textContent = teams.size;
+
+    function addOptions(select, values) {
+        values.forEach(value => {
+            const option = document.createElement("option");
+            option.value = value;
+            option.textContent = value;
+            select.appendChild(option);
+        });
+    }
+
+    addOptions(yearFilter, [...years].sort((a, b) => b - a));
+    addOptions(teamFilter, [...teams].sort());
+    addOptions(stageFilter, [...stages].sort());
+
+    let currentPage = 1;
+    const matchesPerPage = 12;
+
+    function normalize(value) {
+        return value.toLowerCase()
+            .normalize("NFD")
+            .replace(/[\u0300-\u036f]/g, "");
+    }
+
+    function updateMatches() {
+
+        const search = normalize(searchInput.value.trim());
+        const year = yearFilter.value;
+        const team = teamFilter.value;
+        const stage = stageFilter.value;
+
+        const filtered = cards.filter(card => {
+
+            const home = card.dataset.home;
+            const away = card.dataset.away;
+
+            const matchesSearch =
+                normalize(home).includes(search) ||
+                normalize(away).includes(search);
+
+            const matchesYear =
+                !year || card.dataset.year === year;
+
+            const matchesTeam =
+                !team || home === team || away === team;
+
+            const matchesStage =
+                !stage || card.dataset.stage === stage;
+
+            return matchesSearch &&
+                   matchesYear &&
+                   matchesTeam &&
+                   matchesStage;
+        });
+
+        const totalPages = Math.ceil(filtered.length / matchesPerPage);
+
+        currentPage = Math.min(currentPage, Math.max(totalPages, 1));
+
+        cards.forEach(card => card.style.display = "none");
+
+        const start = (currentPage - 1) * matchesPerPage;
+        const end = start + matchesPerPage;
+
+        filtered.slice(start, end).forEach(card => {
+            card.style.display = "";
+        });
+
+        document.getElementById("matchCount").textContent =
+            filtered.length.toLocaleString() +
+            (filtered.length === 1 ? " Match" : " Matches");
+
+        document.getElementById("noResults").hidden =
+            filtered.length !== 0;
+
+        document.getElementById("pageInfo").textContent =
+            filtered.length
+            ? `Showing ${start + 1}–${Math.min(end, filtered.length)} of ${filtered.length.toLocaleString()} matches`
+            : "Showing 0 matches";
+
+        updatePagination(totalPages);
+    }
+
+    function updatePagination(totalPages) {
+
+        const pagination = document.getElementById("pagination");
+        pagination.innerHTML = "";
+
+        if (totalPages <= 1) return;
+
+        function addButton(label, page, disabled = false, active = false) {
+
+            const button = document.createElement("button");
+
+            button.textContent = label;
+            button.disabled = disabled;
+
+            if (active) button.classList.add("active");
+
+            button.addEventListener("click", () => {
+                currentPage = page;
+                updateMatches();
+            });
+
+            pagination.appendChild(button);
+        }
+
+        addButton("First", 1, currentPage === 1);
+        addButton("Previous", currentPage - 1, currentPage === 1);
+
+        for (
+            let page = Math.max(1, currentPage - 2);
+            page <= Math.min(totalPages, currentPage + 2);
+            page++
+        ) {
+            addButton(page, page, false, page === currentPage);
+        }
+
+        addButton("Next", currentPage + 1, currentPage === totalPages);
+        addButton("Last", totalPages, currentPage === totalPages);
+    }
+
+    function resetPage() {
+        currentPage = 1;
+        updateMatches();
+    }
+
+    searchInput.addEventListener("input", resetPage);
+    yearFilter.addEventListener("change", resetPage);
+    teamFilter.addEventListener("change", resetPage);
+    stageFilter.addEventListener("change", resetPage);
+
+    document.getElementById("clearFilters").addEventListener("click", () => {
+        searchInput.value = "";
+        yearFilter.value = "";
+        teamFilter.value = "";
+        stageFilter.value = "";
+        resetPage();
+    });
+
+    updateMatches();
+
+</script>
 
 </body>
 </html>
