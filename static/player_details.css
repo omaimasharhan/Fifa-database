@@ -1,0 +1,279 @@
+/* General page styling */
+* {
+    box-sizing: border-box;
+}
+
+html, body {
+    margin: 0;
+    padding: 0;
+    background-color: #031322;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+/* Navigation */
+.navbar {
+    background-color: #031322;
+    border-bottom: 1px solid #D4AF37;
+}
+
+.navbar .logo {
+    color: #D4AF37;
+}
+
+.nav-links a:hover {
+    color: #D4AF37;
+}
+
+/* Main container */
+.profile-container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 35px auto;
+    flex: 1;
+}
+
+/* Back button */
+.back-button {
+    display: inline-block;
+    color: #D4AF37;
+    text-decoration: none;
+    border: 1px solid #D4AF37;
+    border-radius: 8px;
+    padding: 12px 20px;
+    margin-bottom: 25px;
+    transition: 0.2s;
+}
+
+.back-button:hover {
+    background-color: #D4AF37;
+    color: #031322;
+}
+
+/* Player profile header */
+.profile-header {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    padding: 40px;
+    background: linear-gradient(120deg, #102436, #081b2b);
+    border: 1px solid #263849;
+    border-radius: 16px;
+    margin-bottom: 35px;
+}
+
+/* Player initials */
+.player-avatar {
+    width: 130px;
+    height: 130px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #E5C65A, #B89625);
+    color: #031322;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 45px;
+    font-weight: bold;
+    text-transform: uppercase;
+    box-shadow: 0 0 25px rgba(212, 175, 55, 0.2);
+}
+
+.profile-label {
+    color: #D4AF37;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+.profile-heading h1 {
+    color: white;
+    font-size: 42px;
+    margin: 12px 0;
+}
+
+.national-team {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 20px;
+    color: #DCE3EB;
+}
+
+.national-team img {
+    width: 40px;
+    height: 27px;
+    object-fit: contain;
+    border-radius: 3px;
+}
+
+/* Section headings */
+.section-title {
+    color: #D4AF37;
+    font-size: 26px;
+    margin: 35px 0 20px;
+}
+
+/* Player information cards */
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.info-card {
+    background-color: #081b2b;
+    border: 1px solid #263849;
+    border-radius: 12px;
+    padding: 25px;
+}
+
+.info-card p {
+    color: #9CAAB8;
+    font-size: 14px;
+    margin: 0 0 12px;
+}
+
+.info-card h3 {
+    color: white;
+    font-size: 21px;
+    margin: 0;
+}
+
+/* Statistics cards */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.stat-card {
+    background-color: #102436;
+    border: 1px solid #263849;
+    border-radius: 12px;
+    text-align: center;
+    padding: 30px 15px;
+    transition: 0.2s;
+}
+
+.stat-card:hover {
+    border-color: #D4AF37;
+    transform: translateY(-4px);
+}
+
+.stat-card h2 {
+    color: #D4AF37;
+    font-size: 40px;
+    margin: 0 0 12px;
+}
+
+.stat-card p {
+    color: #9CAAB8;
+    margin: 0;
+}
+
+/* Tournament history table */
+.history-container {
+    overflow-x: auto;
+    border: 1px solid #263849;
+    border-radius: 12px;
+    margin-bottom: 40px;
+}
+
+.history-table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #081b2b;
+}
+
+.history-table th {
+    background-color: #102436;
+    color: #D4AF37;
+    padding: 18px;
+    text-align: left;
+}
+
+.history-table td {
+    padding: 18px;
+    color: white;
+    background-color: transparent;
+    border-bottom: 1px solid #263849;
+}
+
+.history-table tbody tr:nth-child(even) {
+    background-color: #0D2233;
+}
+
+.history-table tbody tr:hover {
+    background-color: #193247;
+}
+
+.history-table a {
+    color: #D4AF37;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.history-table a:hover {
+    text-decoration: underline;
+}
+
+/* Missing statistics */
+.empty-state {
+    background-color: #081b2b;
+    border: 1px solid #263849;
+    border-radius: 12px;
+    padding: 40px;
+    text-align: center;
+    color: #9CAAB8;
+    margin-bottom: 35px;
+}
+
+/* Footer */
+footer {
+    background-color: #031322;
+    border-top: 1px solid #D4AF37;
+    color: white;
+    padding: 20px;
+    text-align: center;
+    margin-top: auto;
+}
+
+footer p {
+    margin: 5px 0;
+    font-size: 14px;
+}
+
+/* Responsive design */
+@media (max-width: 900px) {
+    .info-grid,
+    .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .profile-heading h1 {
+        font-size: 30px;
+    }
+}
+
+@media (max-width: 500px) {
+    .profile-header {
+        flex-direction: column;
+        text-align: center;
+        padding: 25px;
+    }
+
+    .national-team {
+        justify-content: center;
+    }
+
+    .info-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .player-avatar {
+        width: 100px;
+        height: 100px;
+        font-size: 35px;
+    }
+}

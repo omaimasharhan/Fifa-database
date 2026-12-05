@@ -134,13 +134,62 @@ def tournament_details(year):
 def players():
     conn = get_db_connection()
 
-    rows = conn.execute("""SELECT *FROM Player""").fetchall()
+    rows = conn.execute("""
+        SELECT Player.*,
+               Team.team_name,
+               Team.fifa_code,
+               Team.confederation
+        FROM Player
+        LEFT JOIN Team
+        ON Player.team_id = Team.team_id
+        ORDER BY Player.first_name, Player.last_name
+    """).fetchall()
 
     conn.close()
 
-    return render_template("players.html", rows=rows)
+    return render_template(
+        "players.html",
+        rows=rows,
+        flag_codes=flag_codes
+    )
 
+@app.route("/players/<int:player_id>")
+def player_details(player_id):
+    conn = get_db_connection()
 
+    player = conn.execute("""
+        SELECT Player.*,
+               Team.team_name,
+               Team.fifa_code,
+               Team.confederation
+        FROM Player
+        LEFT JOIN Team
+        ON Player.team_id = Team.team_id
+        WHERE Player.player_id = ?
+    """, (player_id,)).fetchone()
+
+    if player is None:
+        conn.close()
+        return "Player not found", 404
+
+    stats = conn.execute("""
+        SELECT PlayerStatistic.*,
+               WorldCup.worldcup_year
+        FROM PlayerStatistic
+        JOIN WorldCup
+        ON PlayerStatistic.world_cup_id = WorldCup.world_cup_id
+        WHERE PlayerStatistic.player_id = ?
+        ORDER BY WorldCup.worldcup_year DESC
+    """, (player_id,)).fetchall()
+
+    conn.close()
+
+    return render_template(
+        "player_details.html",
+        player=player,
+        stats=stats,
+        flag_codes=flag_codes
+    )
 
 @app.route("/teams")
 def teams():

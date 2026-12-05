@@ -1,63 +1,394 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Players</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            margin: 40px;
-        }
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-        h1 {
-            margin-bottom: 10px;
-        }
+    <title>Players | FIFA World Cup</title>
 
-        table {
-            border-collapse: collapse;
-            width: 100%;
-        }
-
-        th, td {
-            border: 1px solid #444;
-            padding: 8px 12px;
-            text-align: left;
-        }
-
-        th {
-            background-color: #f2f2f2;
-        }
-    </style>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='players.css') }}">
 </head>
+
 <body>
-    <h1>Players</h1>
 
-    <table>
-        <tr>
-            <th>Player ID</th>
-            <th>Team ID</th>
-            <th>First Name</th>
-            <th>Last Name</th>
-            <th>Position</th>
-            <th>Height</th>
-            <th>Date of Birth</th>
-        </tr>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <a href="/" class="logo">🏆 FIFA World Cup</a>
 
-        {% for row in rows %}
-        <tr>
-            <td>{{ row["player_id"] }}</td>
-            <td>{{ row["team_id"] }}</td>
-            <td>{{ row["first_name"] }}</td>
-            <td>{{ row["last_name"] }}</td>
-            <td>{{ row["player_position"] }}</td>
-            <td>{{ row["height_cm"] }}</td>
-            <td>{{ row["date_of_birth"] }}</td>
-           
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/worldcup">Tournaments</a>
+            <a href="/teams">Teams</a>
+            <a href="/players" style="color: #D4AF37;">Players</a>
+            <a href="/matches">Matches</a>
+            <a href="/playerstat">Statistics</a>
+        </div>
+    </nav>
 
-        </tr>
-        {% endfor %}
-    </table>
+    <!-- Stadium Banner -->
+    <section class="banner">
+
+        <img src="{{ url_for('static', filename='images/teamPage.png') }}"
+             alt="World Cup Stadium">
+
+        <div class="banner-text">
+            <h1>WORLD CUP PLAYERS</h1>
+            <p>Discover the talent behind the world's</p>
+            <p>greatest football tournament.</p>
+        </div>
+
+    </section>
+
+    <main class="players-container">
+
+        <h2 class="section-title">Explore World Cup Players</h2>
+
+        <!-- Position Cards -->
+        <div class="position-grid">
+
+            <div class="position-card">
+                <h2>GK</h2>
+                <p>Goalkeepers</p>
+            </div>
+
+            <div class="position-card">
+                <h2>DEF</h2>
+                <p>Defenders</p>
+            </div>
+
+            <div class="position-card">
+                <h2>MID</h2>
+                <p>Midfielders</p>
+            </div>
+
+            <div class="position-card">
+                <h2>FWD</h2>
+                <p>Forwards</p>
+            </div>
+
+        </div>
+
+        <!-- Search and Filters -->
+        <div class="player-controls">
+
+            <input type="search"
+                   id="searchInput"
+                   placeholder="Search player name...">
+
+            <select id="teamFilter">
+
+                <option value="">All Countries</option>
+
+                {% for team in rows | map(attribute='team_name') | reject('none') | unique | sort %}
+                    <option value="{{ team }}">{{ team }}</option>
+                {% endfor %}
+
+            </select>
+
+            <select id="positionFilter">
+
+                <option value="">All Positions</option>
+                <option value="GK">Goalkeeper</option>
+                <option value="DEF">Defender</option>
+                <option value="MID">Midfielder</option>
+                <option value="FWD">Forward</option>
+
+            </select>
+
+            <button id="clearFilters">Clear Filters</button>
+
+        </div>
+
+        <div class="player-count" id="playerCount">
+            {{ rows|length }} Players
+        </div>
+
+        <!-- Player Directory -->
+        <div class="player-table-container">
+
+            <table class="player-table">
+
+                <thead>
+                    <tr>
+                        <th>Player Name</th>
+                        <th>National Team</th>
+                        <th>Position</th>
+                        <th>Height</th>
+                        <th>Date of Birth</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for row in rows %}
+
+                    <tr class="player-row"
+                        data-id="{{ row['player_id'] }}"
+                        data-name="{{ row['first_name'] }} {{ row['last_name'] }}"
+                        data-team="{{ row['team_name'] or '' }}"
+                        data-position="{{ row['player_position'] or '' }}">
+
+                        <td class="player-name">
+                            <a href="{{ url_for('player_details', player_id=row['player_id']) }}">
+                                {{ row["first_name"] }}
+                                {{ row["last_name"] }}
+                            </a>
+                        </td>
+
+                        <td>
+                            {% set flag = flag_codes.get(row["fifa_code"]) %}
+
+                            {% if flag %}
+                                <img src="https://flagcdn.com/w80/{{ flag }}.png"
+                                    alt="{{ row['team_name'] }} flag"
+                                    class="player-flag"
+                                    loading="lazy">
+                            {% endif %}
+
+                            {{ row["team_name"] or "Not Recorded" }}
+                        </td>
+
+                        <td>
+                            <span class="position-label">
+                                {{ row["player_position"] or "N/A" }}
+                            </span>
+                        </td>
+
+                        <td>
+                            {% if row["height_cm"] %}
+                                {{ row["height_cm"] }} cm
+                            {% else %}
+                                N/A
+                            {% endif %}
+                        </td>
+
+                        <td>
+                            {{ row["date_of_birth"] or "N/A" }}
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <!-- No Results Message -->
+        <p id="noResults" style="display: none;">
+            No players found. Try another search.
+        </p>
+
+        <!-- Pagination -->
+        <div class="pagination" id="pagination"></div>
+
+        <p id="pageInfo"></p>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>FIFA World Cup Database | CSCI 39500</p>
+        <p>Developed by Sumaiya Ahona & Omaima Sharhan</p>
+    </footer>
+
+<script>
+    const rows = Array.from(document.querySelectorAll(".player-row"));
+    const searchInput = document.getElementById("searchInput");
+    const teamFilter = document.getElementById("teamFilter");
+    const positionFilter = document.getElementById("positionFilter");
+    const clearFilters = document.getElementById("clearFilters");
+    const positionCards = document.querySelectorAll(".position-card");
+
+    const playersPerPage = 20;
+    let currentPage = 1;
+
+    // Standardize different position names
+    function normalizePosition(position) {
+        position = position.trim().toLowerCase();
+
+        if (["gk", "goalkeeper", "goalkeepers"].includes(position))
+            return "GK";
+
+        if (["def", "df", "defender", "defenders", "defence"].includes(position))
+            return "DEF";
+
+        if (["mid", "mf", "midfielder", "midfielders", "midfield"].includes(position))
+            return "MID";
+
+        if (["fwd", "fw", "forward", "forwards", "striker"].includes(position))
+            return "FWD";
+
+        return position.toUpperCase();
+    }
+
+    // Standardize names for easier searching
+    function normalizeName(name) {
+        return name.toLowerCase()
+                   .normalize("NFD")
+                   .replace(/[\u0300-\u036f]/g, "");
+    }
+
+    // Update player table
+    function updatePlayers() {
+
+        const search = normalizeName(searchInput.value.trim());
+        const team = teamFilter.value;
+        const position = positionFilter.value;
+
+        const filteredRows = rows.filter(row => {
+
+            const playerName = normalizeName(row.dataset.name);
+            const playerTeam = row.dataset.team;
+            const playerPosition = normalizePosition(row.dataset.position);
+
+            return playerName.includes(search) &&
+                   (team === "" || playerTeam === team) &&
+                   (position === "" || playerPosition === position);
+        });
+
+        const totalPages = Math.ceil(filteredRows.length / playersPerPage);
+
+        currentPage = Math.max(1, Math.min(currentPage, totalPages));
+
+        rows.forEach(row => {
+            row.style.display = "none";
+        });
+
+        const start = (currentPage - 1) * playersPerPage;
+        const end = start + playersPerPage;
+
+        filteredRows.slice(start, end).forEach(row => {
+            row.style.display = "";
+        });
+
+        document.getElementById("playerCount").textContent =
+            filteredRows.length.toLocaleString() +
+            (filteredRows.length === 1 ? " Player" : " Players");
+
+        document.getElementById("noResults").style.display =
+            filteredRows.length === 0 ? "block" : "none";
+
+        document.getElementById("pageInfo").textContent =
+            filteredRows.length === 0
+                ? "Showing 0 players"
+                : `Showing ${start + 1}–${Math.min(end, filteredRows.length)} of ${filteredRows.length.toLocaleString()} ${filteredRows.length === 1 ? "player" : "players"}`;
+
+        positionCards.forEach(card => {
+            card.classList.toggle(
+                "active",
+                card.dataset.position === position
+            );
+        });
+
+        updatePagination(totalPages);
+    }
+
+    // Pagination buttons
+    function updatePagination(totalPages) {
+
+        const pagination = document.getElementById("pagination");
+        pagination.innerHTML = "";
+
+        if (totalPages <= 1) return;
+
+        function addButton(label, page, disabled = false, active = false) {
+
+            const button = document.createElement("button");
+
+            button.textContent = label;
+            button.disabled = disabled;
+
+            if (active) {
+                button.classList.add("active");
+            }
+
+            button.addEventListener("click", () => {
+                currentPage = page;
+                updatePlayers();
+
+                document.querySelector(".player-count")
+                        .scrollIntoView({ behavior: "smooth" });
+            });
+
+            pagination.appendChild(button);
+        }
+
+        addButton("First", 1, currentPage === 1);
+        addButton("Previous", currentPage - 1, currentPage === 1);
+
+        const startPage = Math.max(1, currentPage - 2);
+        const endPage = Math.min(totalPages, currentPage + 2);
+
+        for (let page = startPage; page <= endPage; page++) {
+            addButton(page, page, false, page === currentPage);
+        }
+
+        addButton("Next", currentPage + 1, currentPage === totalPages);
+        addButton("Last", totalPages, currentPage === totalPages);
+    }
+
+    // Search and dropdown filters
+    function resetPage() {
+        currentPage = 1;
+        updatePlayers();
+    }
+
+    searchInput.addEventListener("input", resetPage);
+    teamFilter.addEventListener("change", resetPage);
+    positionFilter.addEventListener("change", resetPage);
+
+    // Clear all filters
+    clearFilters.addEventListener("click", () => {
+        searchInput.value = "";
+        teamFilter.value = "";
+        positionFilter.value = "";
+        resetPage();
+    });
+
+    // Clickable position cards and player counts
+    positionCards.forEach(card => {
+
+        const position = card.querySelector("h2").textContent.trim();
+
+        card.dataset.position = position;
+
+        const count = rows.filter(row =>
+            normalizePosition(row.dataset.position) === position
+        ).length;
+
+        const countLabel = document.createElement("h3");
+        countLabel.textContent = count.toLocaleString();
+
+        card.appendChild(countLabel);
+
+        card.style.cursor = "pointer";
+
+        card.addEventListener("click", () => {
+
+            positionFilter.value =
+                positionFilter.value === position ? "" : position;
+
+            resetPage();
+        });
+    });
+
+    // Standardize displayed position labels
+    rows.forEach(row => {
+        const label = row.querySelector(".position-label");
+
+        label.textContent =
+            normalizePosition(row.dataset.position) || "N/A";
+    });
+
+    // Initialize the page
+    updatePlayers();
+
+</script>
+
 
 </body>
 </html>

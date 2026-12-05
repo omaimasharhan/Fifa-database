@@ -1,0 +1,340 @@
+/* General page styling */
+* {
+    box-sizing: border-box;
+}
+
+html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    background-color: #031322;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+/* Navigation bar */
+.navbar {
+    background-color: #031322;
+    border-bottom: 1px solid #D4AF37;
+}
+
+.navbar .logo {
+    color: #D4AF37;
+}
+
+.nav-links a:hover {
+    color: #D4AF37;
+}
+
+/* Stadium banner */
+.banner {
+    width: 100%;
+    height: auto;
+    position: relative;
+    overflow: hidden;
+}
+
+.banner img {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    display: block;
+}
+.banner-text {
+    position: absolute;
+    top: 50%;
+    left: 6%;
+    transform: translateY(-50%);
+    color: white;
+}
+
+.banner-text h1 {
+    color: white;
+    font-size: 48px;
+    margin: 0 0 15px;
+}
+
+.banner-text p {
+    font-size: 18px;
+    margin: 8px 0;
+}
+
+/* Main container */
+.players-container {
+    width: 90%;
+    max-width: 1400px;
+    margin: 30px auto;
+    flex: 1;
+}
+
+.section-title {
+    color: #D4AF37;
+    font-size: 28px;
+    margin-bottom: 25px;
+}
+
+/* Player position cards */
+.position-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.position-card {
+    background-color: #081b2b;
+    border: 1px solid #263849;
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+    transition: 0.2s;
+}
+
+.position-card:hover {
+    border-color: #D4AF37;
+    transform: translateY(-4px);
+}
+
+.position-card h2 {
+    color: #D4AF37;
+    font-size: 30px;
+    margin: 5px 0 10px;
+}
+
+.position-card p {
+    color: #9CAAB8;
+    font-size: 15px;
+    margin: 0;
+}
+
+/* Search and filter controls */
+.player-controls {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.player-controls input {
+    flex: 1;
+    min-width: 220px;
+    padding: 14px 20px;
+    background-color: #102436;
+    color: white;
+    border: 1px solid #344657;
+    border-radius: 30px;
+    font-size: 15px;
+}
+
+.player-controls input::placeholder {
+    color: #9CAAB8;
+}
+
+.player-controls select {
+    padding: 14px;
+    background-color: #102436;
+    color: white;
+    border: 1px solid #344657;
+    border-radius: 8px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.player-controls button {
+    background-color: #D4AF37;
+    color: #031322;
+    padding: 14px 20px;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.player-controls button:hover {
+    background-color: #E5C65A;
+}
+
+/* Player counter */
+.player-count {
+    color: #9CAAB8;
+    font-size: 15px;
+    margin-bottom: 15px;
+}
+
+/* Player table */
+.player-table-container {
+    overflow-x: auto;
+    border: 1px solid #263849;
+    border-radius: 12px;
+}
+
+.player-table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #081b2b;
+    color: white;
+}
+
+.player-table th {
+    background-color: #102436;
+    color: #D4AF37;
+    padding: 18px;
+    text-align: left;
+    border-bottom: 1px solid #344657;
+}
+
+.player-table td {
+    padding: 16px 18px;
+    border-bottom: 1px solid #263849;
+    background-color: transparent;
+    color: white;
+}
+
+.player-table tbody tr:nth-child(even) {
+    background-color: #0D2233;
+}
+
+.player-table tbody tr:hover {
+    background-color: #193247;
+}
+
+.player-name {
+    font-weight: bold;
+}
+
+/* Position labels */
+.position-label {
+    display: inline-block;
+    background-color: #193247;
+    color: #D4AF37;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+/* Country flags - for our next step */
+.player-flag {
+    width: 30px;
+    height: 20px;
+    object-fit: cover;
+    border-radius: 3px;
+    vertical-align: middle;
+    margin-right: 8px;
+}
+
+/* No results message */
+#noResults {
+    text-align: center;
+    padding: 40px;
+    color: #9CAAB8;
+}
+
+/* Pagination */
+.pagination {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 30px 0 15px;
+}
+
+.pagination button {
+    background-color: #102436;
+    color: white;
+    border: 1px solid #344657;
+    border-radius: 8px;
+    padding: 10px 15px;
+    cursor: pointer;
+}
+
+.pagination button.active {
+    background-color: #D4AF37;
+    color: #031322;
+}
+
+.pagination button:disabled {
+    opacity: 0.4;
+    cursor: default;
+}
+
+#pageInfo {
+    text-align: center;
+    color: #9CAAB8;
+    margin-bottom: 30px;
+}
+
+/* Footer */
+footer {
+    background-color: #031322;
+    color: white;
+    border-top: 1px solid #D4AF37;
+    text-align: center;
+    padding: 20px;
+    margin-top: auto;
+}
+
+footer p {
+    margin: 5px 0;
+    font-size: 14px;
+}
+
+/* Responsive layout */
+@media (max-width: 900px) {
+    .position-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .banner-text h1 {
+        font-size: 32px;
+    }
+
+    .player-controls input {
+        width: 100%;
+    }
+}
+
+@media (max-width: 500px) {
+    .player-controls {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .player-table th,
+    .player-table td {
+        padding: 12px;
+    }
+
+    .banner-text p {
+        font-size: 14px;
+    }
+}
+
+.position-card {
+    cursor: pointer;
+}
+
+.position-card.active {
+    border-color: #D4AF37;
+    background-color: #193247;
+    box-shadow: 0 0 12px rgba(212, 175, 55, 0.15);
+}
+
+.position-card h3 {
+    font-size: 24px;
+    color: white;
+    margin: 15px 0 0;
+}
+
+.player-name a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+.player-name a:hover {
+    color: #D4AF37;
+    text-decoration: underline;
+}
