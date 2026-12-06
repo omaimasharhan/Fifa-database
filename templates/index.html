@@ -1,76 +1,69 @@
+
 {% extends "base.html" %}
 
 {% block title %}Home | FIFA World Cup Database{% endblock %}
 
 {% block content %}
 
+<!-- Hero Section -->
 <section class="hero">
-    <h1>FIFA World Cup 2026</h1>
-    <p>One game. One world. Endless passion.</p>
-    <p>Explore national teams, players, match results,
-        tournament information and player statistics.</p>
+
+    <div class="hero-content">
+        <span class="hero-subtitle">THE WORLD'S GREATEST FOOTBALL TOURNAMENT</span>
+
+        <h1>FIFA World Cup</h1>
+
+        <p class="hero-description">
+            Explore national teams, players, match results,
+            tournament information and player statistics
+            from the FIFA World Cup.
+        </p>
+
+        <a href="/worldcup" class="hero-button">
+            Explore the Database →
+        </a>
+    </div>
+
+    <div class="hero-image">
+        <img src="{{ url_for('static', filename='images/slideshow.jpeg') }}"
+             alt="FIFA World Cup trophy in a football stadium">
+    </div>
+
 </section>
 
-<h2>World Cup at a Glance</h2>
 
-<div class="stats-grid">
-
-    <div class="stat-card">
-        <span>🌍</span>
-        <h2>{{ teams|length }}</h2>
-        <p>National Teams</p>
-    </div>
-
-    <div class="stat-card">
-        <span>👟</span>
-        <h2>{{ players|length }}</h2>
-        <p>Players</p>
-    </div>
-
-    <div class="stat-card">
-        <span>⚽</span>
-        <h2>{{ matches|length }}</h2>
-        <p>Matches</p>
-    </div>
-
-    <div class="stat-card">
-        <span>🏆</span>
-        <h2>{{ world_cups|length }}</h2>
-        <p>World Cup Tournaments</p>
-    </div>
-
-</div>
-
-<h2>Explore the World Cup</h2>
+<!-- Explore Section -->
+<h2 class="section-title">Explore the World Cup</h2>
 
 <div class="feature-grid">
 
     <a href="/worldcup" class="feature-card">
-        <h2>🏆 Tournaments</h2>
-        <p>Discover World Cup tournaments, host countries
-            and winners.</p>
+        <i class="fa-solid fa-trophy"></i>
+        <h2>Tournaments</h2>
+        <p>Discover World Cup tournaments, host countries and winners.</p>
     </a>
 
     <a href="/teams" class="feature-card">
-        <h2>🌍 National Teams</h2>
-        <p>Explore participating countries, confederations
-            and FIFA rankings.</p>
+        <i class="fa-solid fa-users"></i>
+        <h2>National Teams</h2>
+        <p>Explore participating countries, confederations and FIFA rankings.</p>
     </a>
 
     <a href="/players" class="feature-card">
-        <h2>👟 Players</h2>
-        <p>Discover players, positions and personal
-            information.</p>
+        <i class="fa-solid fa-shirt"></i>
+        <h2>Players</h2>
+        <p>Discover players, positions and personal information.</p>
     </a>
 
     <a href="/matches" class="feature-card">
-        <h2>⚽ Match Results</h2>
-        <p>Explore match scores, stadiums and tournament
-            stages.</p>
+        <i class="fa-solid fa-futbol"></i>
+        <h2>Match Results</h2>
+        <p>Explore match scores, stadiums and tournament stages.</p>
     </a>
 
     <a href="/playerstat" class="feature-card">
-        <h2>📊 Player Statistics</h2>
+        <i class="fa-solid fa-chart-column"></i>
+        <h2>Player Statistics</h2>
         <p>Discover goals, assists and appearances.</p>
     </a>
 

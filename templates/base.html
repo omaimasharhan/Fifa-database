@@ -7,6 +7,11 @@
     <title>{% block title %}FIFA World Cup Database{% endblock %}</title>
 
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='tournaments.css') }}">
+
 </head>
 
 <body>
@@ -14,7 +19,20 @@
     <header>
         <nav class="navbar">
 
-            <a href="/" class="logo">⚽ FIFA World Cup</a>
+            <a href="/" class="logo">
+
+                <i data-lucide="trophy" class="logo-icon"></i>
+                <script src="https://unpkg.com/lucide@latest"></script>
+                <script>
+                    lucide.createIcons();
+                </script>
+
+                <div class="logo-text">
+                    <h1>FIFA</h1>
+                    <p>World Cup Database</p>
+                </div>
+            </a>
+            
 
             <div class="nav-links">
                 <a href="/">Home</a>
@@ -24,7 +42,7 @@
                 <a href="/matches">Matches</a>
                 <a href="/playerstat">Statistics</a>
             </div>
-
+            
         </nav>
     </header>
 
