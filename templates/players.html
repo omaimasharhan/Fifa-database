@@ -1,30 +1,12 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+{% extends "base.html" %}
 
-    <title>Players | FIFA World Cup</title>
+{% block title %}Players | FIFA World Cup{% endblock %}
 
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
-    <link rel="stylesheet" href="{{ url_for('static', filename='players.css') }}">
-</head>
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='players.css') }}">
+{% endblock %}
 
-<body>
-
-    <!-- Navigation Bar -->
-    <nav class="navbar">
-        <a href="/" class="logo">🏆 FIFA World Cup</a>
-
-        <div class="nav-links">
-            <a href="/">Home</a>
-            <a href="/worldcup">Tournaments</a>
-            <a href="/teams">Teams</a>
-            <a href="/players" style="color: #D4AF37;">Players</a>
-            <a href="/matches">Matches</a>
-            <a href="/playerstat">Statistics</a>
-        </div>
-    </nav>
+{% block content %}
 
     <!-- Stadium Banner -->
     <section class="banner">
@@ -40,7 +22,7 @@
 
     </section>
 
-    <main class="players-container">
+    <div class="players-container">
 
         <h2 class="section-title">Explore World Cup Players</h2>
 
@@ -189,11 +171,7 @@
 
     </main>
 
-    <!-- Footer -->
-    <footer>
-        <p>FIFA World Cup Database | CSCI 39500</p>
-        <p>Developed by Sumaiya Ahona & Omaima Sharhan</p>
-    </footer>
+    </div>
 
 <script>
     const rows = Array.from(document.querySelectorAll(".player-row"));
@@ -390,5 +368,4 @@
 </script>
 
 
-</body>
-</html>
+{% endblock %}

@@ -1,32 +1,16 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+{% extends "base.html" %}
 
-    <title>{{ player["first_name"] }} {{ player["last_name"] }} | FIFA World Cup</title>
+{% block title %}
+    {{ player["first_name"] }} {{ player["last_name"] }} | FIFA World Cup
+{% endblock %}
 
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
-    <link rel="stylesheet" href="{{ url_for('static', filename='player_details.css') }}">
-</head>
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='player_details.css') }}">
+{% endblock %}
 
-<body>
+{% block content %}
 
-    <!-- Navigation Bar -->
-    <nav class="navbar">
-        <a href="/" class="logo">🏆 FIFA World Cup</a>
-
-        <div class="nav-links">
-            <a href="/">Home</a>
-            <a href="/worldcup">Tournaments</a>
-            <a href="/teams">Teams</a>
-            <a href="/players" style="color: #D4AF37;">Players</a>
-            <a href="/matches">Matches</a>
-            <a href="/playerstat">Statistics</a>
-        </div>
-    </nav>
-
-    <main class="profile-container">
+<div class="profile-container">
 
         <a href="/players" class="back-button">
             ← Back to Players
@@ -180,12 +164,6 @@
 
         {% endif %}
 
-    </main>
+</div>
 
-    <footer>
-        <p>FIFA World Cup Database | CSCI 39500</p>
-        <p>Developed by Sumaiya Ahona & Omaima Sharhan</p>
-    </footer>
-
-</body>
-</html>
+{% endblock %}

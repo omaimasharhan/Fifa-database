@@ -1,94 +1,96 @@
-/* General page styling */
+
+/* ========================================
+   PLAYER PROFILE PAGE
+======================================== */
+
 * {
     box-sizing: border-box;
 }
 
-html, body {
-    margin: 0;
-    padding: 0;
-    background-color: #031322;
-    color: white;
+body {
+    background-color: #091120;
+    color: #ffffff;
     font-family: Arial, sans-serif;
 }
 
-/* Navigation */
-.navbar {
-    background-color: #031322;
-    border-bottom: 1px solid #D4AF37;
-}
+/* Active navigation link */
 
-.navbar .logo {
-    color: #D4AF37;
-}
-
-.nav-links a:hover {
-    color: #D4AF37;
+.nav-links a[href="/players"] {
+    color: #ddb968;
 }
 
 /* Main container */
+
 .profile-container {
-    width: 90%;
-    max-width: 1200px;
-    margin: 35px auto;
-    flex: 1;
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
 }
 
 /* Back button */
+
 .back-button {
     display: inline-block;
-    color: #D4AF37;
+    color: #061426;
+    background-color: #ddb968;
     text-decoration: none;
-    border: 1px solid #D4AF37;
+    font-weight: 700;
     border-radius: 8px;
-    padding: 12px 20px;
+    padding: 12px 22px;
     margin-bottom: 25px;
     transition: 0.2s;
 }
 
 .back-button:hover {
-    background-color: #D4AF37;
-    color: #031322;
+    background-color: #f0d18b;
+    color: #061426;
 }
 
-/* Player profile header */
+/* ========================================
+   PLAYER PROFILE HEADER
+======================================== */
+
 .profile-header {
     display: flex;
     align-items: center;
-    gap: 30px;
-    padding: 40px;
-    background: linear-gradient(120deg, #102436, #081b2b);
-    border: 1px solid #263849;
+    gap: 35px;
+    padding: 45px;
+    background: linear-gradient(120deg, #10243a, #091120);
+    border: 1px solid #263d55;
     border-radius: 16px;
     margin-bottom: 35px;
 }
 
-/* Player initials */
+/* Player initials avatar */
+
 .player-avatar {
-    width: 130px;
-    height: 130px;
+    width: 140px;
+    height: 140px;
     flex-shrink: 0;
     border-radius: 50%;
-    background: linear-gradient(135deg, #E5C65A, #B89625);
-    color: #031322;
+    background: linear-gradient(135deg, #f0d18b, #c49b42);
+    color: #061426;
     display: flex;
     justify-content: center;
     align-items: center;
-    font-size: 45px;
-    font-weight: bold;
+    font-size: 48px;
+    font-weight: 800;
     text-transform: uppercase;
-    box-shadow: 0 0 25px rgba(212, 175, 55, 0.2);
+    border: 4px solid rgba(255, 255, 255, 0.15);
+    box-shadow: 0 5px 25px rgba(221, 185, 104, 0.18);
 }
 
 .profile-label {
-    color: #D4AF37;
+    color: #ddb968;
     font-size: 13px;
-    font-weight: bold;
+    font-weight: 700;
     letter-spacing: 3px;
 }
 
 .profile-heading h1 {
-    color: white;
-    font-size: 42px;
+    color: #ffffff;
+    font-size: clamp(28px, 4vw, 48px);
+    font-weight: 800;
     margin: 12px 0;
 }
 
@@ -97,50 +99,98 @@ html, body {
     align-items: center;
     gap: 12px;
     font-size: 20px;
-    color: #DCE3EB;
+    color: #c2ccda;
 }
 
 .national-team img {
-    width: 40px;
-    height: 27px;
+    width: 42px;
+    height: 28px;
     object-fit: contain;
-    border-radius: 3px;
+    border-radius: 4px;
 }
 
 /* Section headings */
+
 .section-title {
-    color: #D4AF37;
-    font-size: 26px;
-    margin: 35px 0 20px;
+    color: #ddb968;
+    font-size: 28px;
+    font-weight: 700;
+    margin: 35px 0 22px;
 }
 
-/* Player information cards */
+/* ========================================
+   PLAYER INFORMATION CARDS
+======================================== */
+
 .info-grid {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(5, minmax(0, 1fr));
     gap: 20px;
 }
 
 .info-card {
-    background-color: #081b2b;
-    border: 1px solid #263849;
-    border-radius: 12px;
-    padding: 25px;
+    background-color: #ffffff;
+    border: 1px solid #e2e6ec;
+    border-radius: 14px;
+    padding: 28px 18px;
+    text-align: center;
+    transition: 0.25s;
+}
+
+.info-card::before {
+    font-family: "Font Awesome 6 Free";
+    font-weight: 900;
+    font-size: 28px;
+    color: #c49b42;
+    display: block;
+    margin-bottom: 18px;
+}
+
+/* Information icons */
+
+.info-card:nth-child(1)::before {
+    content: "\f024";
+}
+
+.info-card:nth-child(2)::before {
+    content: "\f0ac";
+}
+
+.info-card:nth-child(3)::before {
+    content: "\f1e3";
+}
+
+.info-card:nth-child(4)::before {
+    content: "\f545";
+}
+
+.info-card:nth-child(5)::before {
+    content: "\f133";
 }
 
 .info-card p {
-    color: #9CAAB8;
+    color: #526174;
     font-size: 14px;
     margin: 0 0 12px;
 }
 
 .info-card h3 {
-    color: white;
-    font-size: 21px;
+    color: #10243a;
+    font-size: 20px;
+    font-weight: 700;
     margin: 0;
+    overflow-wrap: anywhere;
 }
 
-/* Statistics cards */
+.info-card:hover {
+    border-color: #ddb968;
+    transform: translateY(-4px);
+}
+
+/* ========================================
+   CAREER STATISTICS CARDS
+======================================== */
+
 .stats-grid {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -148,103 +198,153 @@ html, body {
 }
 
 .stat-card {
-    background-color: #102436;
-    border: 1px solid #263849;
-    border-radius: 12px;
+    background-color: #10243a;
+    border: 1px solid #263d55;
+    border-radius: 14px;
     text-align: center;
     padding: 30px 15px;
-    transition: 0.2s;
+    transition: 0.25s;
+}
+
+.stat-card::before {
+    font-family: "Font Awesome 6 Free";
+    font-weight: 900;
+    font-size: 30px;
+    color: #ddb968;
+    display: block;
+    margin-bottom: 18px;
+}
+
+/* Statistics icons */
+
+.stat-card:nth-child(1)::before {
+    content: "\f091";
+}
+
+.stat-card:nth-child(2)::before {
+    content: "\f553";
+}
+
+.stat-card:nth-child(3)::before {
+    content: "\f1e3";
+}
+
+.stat-card:nth-child(4)::before {
+    content: "\f0c0";
 }
 
 .stat-card:hover {
-    border-color: #D4AF37;
+    border-color: #ddb968;
+    background-color: #162f49;
     transform: translateY(-4px);
 }
 
 .stat-card h2 {
-    color: #D4AF37;
+    color: #ddb968;
     font-size: 40px;
+    font-weight: 800;
     margin: 0 0 12px;
 }
 
 .stat-card p {
-    color: #9CAAB8;
+    color: #c2ccda;
+    font-size: 15px;
     margin: 0;
 }
 
-/* Tournament history table */
+/* ========================================
+   TOURNAMENT HISTORY
+======================================== */
+
 .history-container {
     overflow-x: auto;
-    border: 1px solid #263849;
-    border-radius: 12px;
+    border: 1px solid #263d55;
+    border-radius: 14px;
     margin-bottom: 40px;
 }
 
 .history-table {
     width: 100%;
     border-collapse: collapse;
-    background-color: #081b2b;
+    background-color: #10243a;
+    margin: 0;
 }
 
 .history-table th {
-    background-color: #102436;
-    color: #D4AF37;
-    padding: 18px;
+    background-color: #061426;
+    color: #ddb968;
+    padding: 20px 18px;
     text-align: left;
+    font-size: 14px;
+    border: none;
+    border-bottom: 1px solid #263d55;
 }
 
 .history-table td {
     padding: 18px;
-    color: white;
+    color: #e4eaf1;
     background-color: transparent;
-    border-bottom: 1px solid #263849;
+    border: none;
+    border-bottom: 1px solid #263d55;
 }
 
 .history-table tbody tr:nth-child(even) {
-    background-color: #0D2233;
+    background-color: #0d1e31;
 }
 
 .history-table tbody tr:hover {
-    background-color: #193247;
+    background-color: #162f49;
+}
+
+.history-table tbody tr:last-child td {
+    border-bottom: none;
 }
 
 .history-table a {
-    color: #D4AF37;
+    color: #ddb968;
     text-decoration: none;
-    font-weight: bold;
+    font-weight: 700;
 }
 
 .history-table a:hover {
+    color: #f0d18b;
     text-decoration: underline;
 }
 
-/* Missing statistics */
+/* ========================================
+   MISSING STATISTICS
+======================================== */
+
 .empty-state {
-    background-color: #081b2b;
-    border: 1px solid #263849;
-    border-radius: 12px;
-    padding: 40px;
+    background-color: #10243a;
+    border: 1px solid #263d55;
+    border-radius: 14px;
+    padding: 45px 25px;
     text-align: center;
-    color: #9CAAB8;
+    color: #c2ccda;
     margin-bottom: 35px;
 }
 
-/* Footer */
-footer {
-    background-color: #031322;
-    border-top: 1px solid #D4AF37;
-    color: white;
-    padding: 20px;
-    text-align: center;
-    margin-top: auto;
+.empty-state::before {
+    font-family: "Font Awesome 6 Free";
+    font-weight: 900;
+    content: "\f080";
+    font-size: 38px;
+    color: #ddb968;
+    display: block;
+    margin-bottom: 20px;
 }
 
-footer p {
-    margin: 5px 0;
-    font-size: 14px;
+/* ========================================
+   RESPONSIVE DESIGN
+======================================== */
+
+@media (max-width: 1100px) {
+    .info-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
 }
 
-/* Responsive design */
 @media (max-width: 900px) {
     .info-grid,
     .stats-grid {
@@ -252,7 +352,11 @@ footer p {
     }
 
     .profile-heading h1 {
-        font-size: 30px;
+        font-size: 32px;
+    }
+
+    .profile-header {
+        padding: 30px;
     }
 }
 
@@ -275,5 +379,14 @@ footer p {
         width: 100px;
         height: 100px;
         font-size: 35px;
+    }
+
+    .stat-card h2 {
+        font-size: 30px;
+    }
+
+    .history-table th,
+    .history-table td {
+        padding: 12px;
     }
 }

@@ -1,28 +1,15 @@
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>World Cup Matches</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
-    <link rel="stylesheet" href="{{ url_for('static', filename='matches.css') }}">
-</head>
+{% extends "base.html" %}
 
-<body>
+{% block title %}
+    World Cup Matches | FIFA World Cup
+{% endblock %}
 
-<nav class="navbar">
-    <a href="/" class="logo">🏆 FIFA World Cup</a>
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='matches.css') }}">
+{% endblock %}
 
-    <div class="nav-links">
-        <a href="/">Home</a>
-        <a href="/worldcup">Tournaments</a>
-        <a href="/teams">Teams</a>
-        <a href="/players">Players</a>
-        <a href="/matches" style="color: #D4AF37;">Matches</a>
-        <a href="/playerstat">Statistics</a>
-    </div>
-</nav>
+{% block content %}
 
 <section class="banner">
     <img src="{{ url_for('static', filename='images/teamPage.png') }}"
@@ -34,7 +21,7 @@
     </div>
 </section>
 
-<main class="matches-container">
+<div class="matches-container">
 
     <section class="match-summary">
 
@@ -158,10 +145,7 @@
 
 </main>
 
-<footer>
-    <p>FIFA World Cup Database | CSCI 39500</p>
-    <p>Developed by Sumaiya Ahona & Omaima Sharhan</p>
-</footer>
+</div>
 
 <script>
 
@@ -328,5 +312,4 @@
 
 </script>
 
-</body>
-</html>
+{% endblock %}

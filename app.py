@@ -246,7 +246,6 @@ def matches():
     )
 
 @app.route("/playerstat")
-
 def player_statistics():
     conn = get_db_connection()
 
@@ -255,20 +254,30 @@ def player_statistics():
             Player.player_id,
             Player.first_name,
             Player.last_name,
+            Player.player_position,
+            Team.team_name,
+            Team.fifa_code,
             WorldCup.worldcup_year,
-            PlayerStatistic.goals,
-            PlayerStatistic.assists,
-            PlayerStatistic.appearances
+            COALESCE(PlayerStatistic.goals, 0) AS goals,
+            COALESCE(PlayerStatistic.assists, 0) AS assists,
+            COALESCE(PlayerStatistic.appearances, 0) AS appearances
         FROM PlayerStatistic
         JOIN Player
             ON PlayerStatistic.player_id = Player.player_id
+        LEFT JOIN Team
+            ON Player.team_id = Team.team_id
         JOIN WorldCup
             ON PlayerStatistic.world_cup_id = WorldCup.world_cup_id
-        ORDER BY Player.last_name
+        ORDER BY goals DESC, assists DESC, appearances DESC
     """).fetchall()
 
     conn.close()
-    return render_template("playerstat.html", rows=rows)
+
+    return render_template(
+        "playerstat.html",
+        rows=rows,
+        flag_codes=flag_codes
+    )
 
 
 if __name__ == "__main__":

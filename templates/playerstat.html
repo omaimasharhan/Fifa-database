@@ -1,57 +1,836 @@
 
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Player Statistics</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            margin: 40px;
+{% extends "base.html" %}
+
+{% block title %}
+    World Cup Statistics | FIFA World Cup
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='playerstat.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<!-- Stadium Banner -->
+<section class="banner">
+
+    <img src="{{ url_for('static', filename='images/teamPage.png') }}"
+         alt="World Cup Stadium">
+
+    <div class="banner-text">
+        <h1>WORLD CUP STATISTICS</h1>
+        <p>Explore the numbers behind football's greatest tournament.</p>
+    </div>
+
+</section>
+
+<div class="statistics-container">
+
+    <!-- Summary Cards -->
+    <section class="statistics-summary">
+
+        <div class="summary-card">
+            <i class="fa-solid fa-futbol"></i>
+            <h2 id="totalGoals">0</h2>
+            <p>Total Goals</p>
+        </div>
+
+        <div class="summary-card">
+            <i class="fa-solid fa-handshake"></i>
+            <h2 id="totalAssists">0</h2>
+            <p>Total Assists</p>
+        </div>
+
+        <div class="summary-card">
+            <i class="fa-solid fa-shirt"></i>
+            <h2 id="totalAppearances">0</h2>
+            <p>Appearances</p>
+        </div>
+
+        <div class="summary-card">
+            <i class="fa-solid fa-users"></i>
+            <h2 id="totalPlayers">0</h2>
+            <p>Players Recorded</p>
+        </div>
+
+    </section>
+
+    <p class="data-note">
+        <i class="fa-solid fa-circle-info"></i>
+        Statistics reflect the records currently available in our database.
+    </p>
+
+    <!-- Search and Filters -->
+    <section class="statistics-filters">
+
+        <input type="search"
+               id="searchInput"
+               placeholder="Search player name...">
+
+        <select id="yearFilter">
+            <option value="">All Tournaments</option>
+        </select>
+
+        <select id="teamFilter">
+            <option value="">All Countries</option>
+        </select>
+
+        <button id="clearFilters">
+            Clear Filters
+        </button>
+
+    </section>
+
+    <!-- World Cup Leaders -->
+    <h2 class="section-title">
+        <i class="fa-solid fa-trophy"></i>
+        World Cup Leaders
+    </h2>
+
+    <p class="section-description">
+        Discover the leading performers in the selected records.
+    </p>
+
+    <section class="leaders-grid">
+
+        <div class="leader-card">
+
+            <i class="fa-solid fa-futbol leader-icon"></i>
+
+            <p class="leader-label">Top Goal Scorer</p>
+
+            <div class="leader-avatar" id="goalsAvatar">--</div>
+
+            <a class="leader-name" id="goalsLeader">N/A</a>
+
+            <p class="leader-country" id="goalsCountry"></p>
+
+            <h2 id="goalsValue">0</h2>
+
+            <span class="leader-unit">Goals</span>
+
+        </div>
+
+        <div class="leader-card">
+
+            <i class="fa-solid fa-award leader-icon"></i>
+
+            <p class="leader-label">Top Playmaker</p>
+
+            <div class="leader-avatar" id="assistsAvatar">--</div>
+
+            <a class="leader-name" id="assistsLeader">N/A</a>
+
+            <p class="leader-country" id="assistsCountry"></p>
+
+            <h2 id="assistsValue">0</h2>
+
+            <span class="leader-unit">Assists</span>
+
+        </div>
+
+        <div class="leader-card">
+
+            <i class="fa-solid fa-shirt leader-icon"></i>
+
+            <p class="leader-label">Most Appearances</p>
+
+            <div class="leader-avatar" id="appearancesAvatar">--</div>
+
+            <a class="leader-name" id="appearancesLeader">N/A</a>
+
+            <p class="leader-country" id="appearancesCountry"></p>
+
+            <h2 id="appearancesValue">0</h2>
+
+            <span class="leader-unit">Appearances</span>
+
+        </div>
+
+    </section>
+
+    <!-- Interactive Performance Chart -->
+    <section class="chart-panel">
+
+        <div class="chart-header">
+
+            <div>
+                <h2>Player Performance</h2>
+                <p>Compare the top 10 players by category.</p>
+            </div>
+
+            <div class="metric-buttons">
+
+                <button class="metric-button active"
+                        data-metric="goals">
+                    Goals
+                </button>
+
+                <button class="metric-button"
+                        data-metric="assists">
+                    Assists
+                </button>
+
+                <button class="metric-button"
+                        data-metric="appearances">
+                    Appearances
+                </button>
+
+            </div>
+
+        </div>
+
+        <div id="performanceChart" class="performance-chart"></div>
+
+    </section>
+
+    <!-- Tournament Chart -->
+    <section class="chart-panel">
+
+        <div class="chart-header">
+            <div>
+                <h2>Goals by Tournament</h2>
+                <p>Compare recorded player goals across World Cups.</p>
+            </div>
+        </div>
+
+        <div id="tournamentChart" class="tournament-chart"></div>
+
+    </section>
+
+    <!-- Player Rankings -->
+    <div class="rankings-header">
+
+        <div>
+            <h2 class="section-title">
+                <i class="fa-solid fa-ranking-star"></i>
+                Player Statistics Rankings
+            </h2>
+
+            <p id="rankingCount"></p>
+        </div>
+
+        <select id="sortMetric">
+            <option value="goals">Rank by Goals</option>
+            <option value="assists">Rank by Assists</option>
+            <option value="appearances">Rank by Appearances</option>
+        </select>
+
+    </div>
+
+    <div class="statistics-table-container">
+
+        <table class="statistics-table">
+
+            <thead>
+                <tr>
+                    <th>Rank</th>
+                    <th>Player Name</th>
+                    <th>National Team</th>
+                    <th>Tournaments</th>
+                    <th>Goals</th>
+                    <th>Assists</th>
+                    <th>Appearances</th>
+                </tr>
+            </thead>
+
+            <tbody id="rankingsBody"></tbody>
+
+        </table>
+
+    </div>
+
+    <div id="noResults" class="no-results" hidden>
+
+        <i class="fa-solid fa-magnifying-glass"></i>
+
+        <h2>No statistics found</h2>
+
+        <p>Try changing your search or filters.</p>
+
+    </div>
+
+    <!-- Pagination -->
+    <div class="pagination" id="pagination"></div>
+
+    <p id="pageInfo" class="page-info"></p>
+
+</div>
+
+<!-- Database Records -->
+<script type="application/json" id="statisticsData">
+[
+    {% for row in rows %}
+    {
+        "id": {{ row["player_id"] | tojson }},
+        "name": {{ (row["first_name"] ~ " " ~ row["last_name"]) | tojson }},
+        "team": {{ (row["team_name"] or "Not Recorded") | tojson }},
+        "flag": {{ flag_codes.get(row["fifa_code"]) | tojson }},
+        "year": {{ row["worldcup_year"] | tojson }},
+        "goals": {{ row["goals"] | tojson }},
+        "assists": {{ row["assists"] | tojson }},
+        "appearances": {{ row["appearances"] | tojson }},
+        "url": {{ url_for("player_details", player_id=row["player_id"]) | tojson }}
+    }{% if not loop.last %},{% endif %}
+    {% endfor %}
+]
+</script>
+
+<script>
+
+    const records = JSON.parse(
+        document.getElementById("statisticsData").textContent
+    );
+
+    const searchInput = document.getElementById("searchInput");
+    const yearFilter = document.getElementById("yearFilter");
+    const teamFilter = document.getElementById("teamFilter");
+    const sortMetric = document.getElementById("sortMetric");
+
+    let currentMetric = "goals";
+    let currentPage = 1;
+
+    const playersPerPage = 15;
+
+    // Format numbers
+    function formatNumber(value) {
+        return Number(value || 0).toLocaleString();
+    }
+
+    // Normalize player names for searching
+    function normalize(value) {
+        return String(value || "")
+            .toLowerCase()
+            .normalize("NFD")
+            .replace(/[\u0300-\u036f]/g, "");
+    }
+
+    // Escape text before inserting it into HTML
+    function escapeHTML(value) {
+        return String(value ?? "").replace(/[&<>"']/g, char => ({
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#39;"
+        })[char]);
+    }
+
+    // Populate filter options
+    const years = [...new Set(records.map(row => row.year))]
+        .filter(year => year != null)
+        .sort((a, b) => b - a);
+
+    const teams = [...new Set(records.map(row => row.team))]
+        .sort();
+
+    function addOptions(select, values) {
+
+        values.forEach(value => {
+
+            const option = document.createElement("option");
+
+            option.value = value;
+            option.textContent = value;
+
+            select.appendChild(option);
+
+        });
+
+    }
+
+    addOptions(yearFilter, years);
+    addOptions(teamFilter, teams);
+
+    // Filter database records
+    function getFilteredRecords() {
+
+        const search = normalize(searchInput.value.trim());
+        const year = yearFilter.value;
+        const team = teamFilter.value;
+
+        return records.filter(row => {
+
+            return normalize(row.name).includes(search) &&
+                   (!year || String(row.year) === year) &&
+                   (!team || row.team === team);
+
+        });
+
+    }
+
+    // Combine tournament statistics for each player
+    function aggregatePlayers(filteredRecords) {
+
+        const players = new Map();
+
+        filteredRecords.forEach(row => {
+
+            if (!players.has(row.id)) {
+
+                players.set(row.id, {
+                    id: row.id,
+                    name: row.name,
+                    team: row.team,
+                    flag: row.flag,
+                    url: row.url,
+                    goals: 0,
+                    assists: 0,
+                    appearances: 0,
+                    tournaments: new Set()
+                });
+
+            }
+
+            const player = players.get(row.id);
+
+            player.goals += Number(row.goals || 0);
+            player.assists += Number(row.assists || 0);
+            player.appearances += Number(row.appearances || 0);
+
+            if (row.year != null) {
+                player.tournaments.add(row.year);
+            }
+
+        });
+
+        return [...players.values()];
+
+    }
+
+    // Sort players by selected statistic
+    function rankPlayers(players, metric) {
+
+        return [...players].sort((a, b) => {
+
+            return b[metric] - a[metric] ||
+                   a.name.localeCompare(b.name) ||
+                   a.id - b.id;
+
+        });
+
+    }
+
+    // Update summary cards
+    function updateSummary(players) {
+
+        const totalGoals = players.reduce(
+            (sum, player) => sum + player.goals, 0
+        );
+
+        const totalAssists = players.reduce(
+            (sum, player) => sum + player.assists, 0
+        );
+
+        const totalAppearances = players.reduce(
+            (sum, player) => sum + player.appearances, 0
+        );
+
+        document.getElementById("totalGoals").textContent =
+            formatNumber(totalGoals);
+
+        document.getElementById("totalAssists").textContent =
+            formatNumber(totalAssists);
+
+        document.getElementById("totalAppearances").textContent =
+            formatNumber(totalAppearances);
+
+        document.getElementById("totalPlayers").textContent =
+            formatNumber(players.length);
+
+    }
+
+    // Update individual leader cards
+    function updateLeader(players, metric) {
+
+        const ranked = rankPlayers(players, metric);
+        const leader = ranked[0];
+
+        const avatar = document.getElementById(metric + "Avatar");
+        const name = document.getElementById(metric + "Leader");
+        const country = document.getElementById(metric + "Country");
+        const value = document.getElementById(metric + "Value");
+
+        if (!leader || leader[metric] <= 0) {
+
+            avatar.textContent = "--";
+            name.textContent = "No recorded leader";
+            name.removeAttribute("href");
+            country.textContent = "";
+            value.textContent = "0";
+
+            return;
+
         }
 
-        table {
-            width: 100%;
-            border-collapse: collapse;
+        const initials = leader.name.trim()
+            .split(/\s+/)
+            .slice(0, 2)
+            .map(word => word[0])
+            .join("")
+            .toUpperCase();
+
+        avatar.textContent = initials;
+        name.textContent = leader.name;
+        name.href = leader.url;
+
+        const tied = ranked.filter(
+            player => player[metric] === leader[metric]
+        ).length;
+
+        country.textContent = leader.team +
+            (tied > 1 ? ` · Tied with ${tied - 1} other(s)` : "");
+
+        value.textContent = formatNumber(leader[metric]);
+
+    }
+
+    // Country flag HTML
+    function flagHTML(player) {
+
+        if (!player.flag ||
+            !/^[a-z]{2}$/i.test(player.flag)) {
+            return "";
         }
 
-        th, td {
-            border: 1px solid black;
-            padding: 8px;
-            text-align: left;
+        return `<img
+            src="https://flagcdn.com/w80/${escapeHTML(player.flag)}.png"
+            alt="${escapeHTML(player.team)} flag"
+            class="statistics-flag"
+            loading="lazy">`;
+
+    }
+
+    // Interactive horizontal bar chart
+    function updatePerformanceChart(players) {
+
+        const chart = document.getElementById("performanceChart");
+
+        const ranked = rankPlayers(players, currentMetric)
+            .filter(player => player[currentMetric] > 0)
+            .slice(0, 10);
+
+        if (!ranked.length) {
+
+            chart.innerHTML =
+                '<p class="chart-empty">No recorded statistics available.</p>';
+
+            return;
+
         }
 
-        th {
-            background-color: #f2f2f2;
+        const maximum = ranked[0][currentMetric];
+
+        chart.innerHTML = ranked.map((player, index) => {
+
+            const value = player[currentMetric];
+            const percentage = value / maximum * 100;
+
+            return `
+                <div class="chart-row">
+
+                    <div class="chart-player">
+
+                        <span class="chart-rank">${index + 1}</span>
+
+                        ${flagHTML(player)}
+
+                        <a href="${escapeHTML(player.url)}">
+                            ${escapeHTML(player.name)}
+                        </a>
+
+                    </div>
+
+                    <div class="bar-track">
+
+                        <div class="bar-fill"
+                             style="width: ${percentage}%"
+                             title="${formatNumber(value)} ${currentMetric}">
+                        </div>
+
+                    </div>
+
+                    <span class="chart-value">
+                        ${formatNumber(value)}
+                    </span>
+
+                </div>
+            `;
+
+        }).join("");
+
+    }
+
+    // Goals by tournament chart
+    function updateTournamentChart(filteredRecords) {
+
+        const chart = document.getElementById("tournamentChart");
+        const totals = new Map();
+
+        filteredRecords.forEach(row => {
+
+            if (row.year == null) return;
+
+            totals.set(
+                row.year,
+                (totals.get(row.year) || 0) + Number(row.goals || 0)
+            );
+
+        });
+
+        const tournamentData = [...totals.entries()]
+            .sort((a, b) => a[0] - b[0]);
+
+        if (!tournamentData.length) {
+
+            chart.innerHTML =
+                '<p class="chart-empty">No tournament data available.</p>';
+
+            return;
+
         }
-    </style>
-</head>
-<body>
 
-    <h1>Player Statistics</h1>
+        const maximum = Math.max(
+            1,
+            ...tournamentData.map(item => item[1])
+        );
 
-    <table>
-        <tr>
-            <th>Player ID</th>
-            <th>Player Name</th>
-            <th>World Cup Year</th>
-            <th>Goals</th>
-            <th>Assists</th>
-            <th>Appearances</th>
-        </tr>
+        chart.innerHTML = tournamentData.map(([year, goals]) => {
 
-        {% for row in rows %}
-        <tr>
-            <td>{{ row["player_id"] }}</td>
-            <td>{{ row["first_name"] }} {{ row["last_name"] }}</td>
-            <td>{{ row["year"] }}</td>
-            <td>{{ row["goals"] }}</td>
-            <td>{{ row["assists"] }}</td>
-            <td>{{ row["appearances"] }}</td>
-        </tr>
-        {% endfor %}
-    </table>
+            const height = goals / maximum * 100;
 
-    <p><a href="/">Back to Home</a></p>
+            return `
+                <div class="tournament-column">
 
-</body>
-</html>
+                    <div class="column-track">
+
+                        <div class="column-bar"
+                             style="height: ${height}%"
+                             title="${year}: ${formatNumber(goals)} goals">
+                        </div>
+
+                    </div>
+
+                    <strong>${formatNumber(goals)}</strong>
+
+                    <a href="/worldcup/${encodeURIComponent(year)}">
+                        ${escapeHTML(year)}
+                    </a>
+
+                </div>
+            `;
+
+        }).join("");
+
+    }
+
+    // Update player rankings table
+    function updateRankings(players) {
+
+        const ranked = rankPlayers(players, sortMetric.value);
+
+        const totalPages = Math.ceil(
+            ranked.length / playersPerPage
+        );
+
+        currentPage = Math.max(
+            1,
+            Math.min(currentPage, totalPages)
+        );
+
+        const start = (currentPage - 1) * playersPerPage;
+        const end = start + playersPerPage;
+
+        const body = document.getElementById("rankingsBody");
+
+        body.innerHTML = ranked.slice(start, end)
+            .map((player, index) => {
+
+                const rank = start + index + 1;
+
+                return `
+                    <tr>
+
+                        <td>
+                            <span class="rank-number rank-${rank}">
+                                ${rank}
+                            </span>
+                        </td>
+
+                        <td class="ranked-player">
+
+                            <a href="${escapeHTML(player.url)}">
+                                ${escapeHTML(player.name)}
+                            </a>
+
+                        </td>
+
+                        <td>
+                            ${flagHTML(player)}
+                            ${escapeHTML(player.team)}
+                        </td>
+
+                        <td>${player.tournaments.size}</td>
+
+                        <td class="highlight-stat">
+                            ${formatNumber(player.goals)}
+                        </td>
+
+                        <td>${formatNumber(player.assists)}</td>
+
+                        <td>${formatNumber(player.appearances)}</td>
+
+                    </tr>
+                `;
+
+            }).join("");
+
+        document.getElementById("rankingCount").textContent =
+            formatNumber(ranked.length) +
+            (ranked.length === 1 ? " Player" : " Players");
+
+        document.getElementById("noResults").hidden =
+            ranked.length !== 0;
+
+        document.getElementById("pageInfo").textContent =
+            ranked.length
+            ? `Showing ${start + 1}–${Math.min(end, ranked.length)} of ${formatNumber(ranked.length)} players`
+            : "Showing 0 players";
+
+        updatePagination(totalPages);
+
+    }
+
+    // Pagination
+    function updatePagination(totalPages) {
+
+        const pagination = document.getElementById("pagination");
+
+        pagination.innerHTML = "";
+
+        if (totalPages <= 1) return;
+
+        function addButton(label, page, disabled = false, active = false) {
+
+            const button = document.createElement("button");
+
+            button.textContent = label;
+            button.disabled = disabled;
+
+            if (active) button.classList.add("active");
+
+            button.addEventListener("click", () => {
+
+                currentPage = page;
+
+                updateRankings(
+                    aggregatePlayers(getFilteredRecords())
+                );
+
+            });
+
+            pagination.appendChild(button);
+
+        }
+
+        addButton("First", 1, currentPage === 1);
+
+        addButton("Previous", currentPage - 1, currentPage === 1);
+
+        for (
+            let page = Math.max(1, currentPage - 2);
+            page <= Math.min(totalPages, currentPage + 2);
+            page++
+        ) {
+
+            addButton(page, page, false, page === currentPage);
+
+        }
+
+        addButton("Next", currentPage + 1, currentPage === totalPages);
+
+        addButton("Last", totalPages, currentPage === totalPages);
+
+    }
+
+    // Update the entire dashboard
+    function updateDashboard() {
+
+        const filteredRecords = getFilteredRecords();
+        const players = aggregatePlayers(filteredRecords);
+
+        updateSummary(players);
+
+        updateLeader(players, "goals");
+        updateLeader(players, "assists");
+        updateLeader(players, "appearances");
+
+        updatePerformanceChart(players);
+        updateTournamentChart(filteredRecords);
+        updateRankings(players);
+
+    }
+
+    function resetPage() {
+
+        currentPage = 1;
+        updateDashboard();
+
+    }
+
+    // Search and filter events
+    searchInput.addEventListener("input", resetPage);
+
+    yearFilter.addEventListener("change", resetPage);
+
+    teamFilter.addEventListener("change", resetPage);
+
+    sortMetric.addEventListener("change", () => {
+
+        currentPage = 1;
+
+        updateRankings(
+            aggregatePlayers(getFilteredRecords())
+        );
+
+    });
+
+    // Clear filters
+    document.getElementById("clearFilters")
+        .addEventListener("click", () => {
+
+            searchInput.value = "";
+            yearFilter.value = "";
+            teamFilter.value = "";
+
+            resetPage();
+
+        });
+
+    // Interactive chart buttons
+    document.querySelectorAll(".metric-button")
+        .forEach(button => {
+
+            button.addEventListener("click", () => {
+
+                currentMetric = button.dataset.metric;
+
+                document.querySelectorAll(".metric-button")
+                    .forEach(item => item.classList.remove("active"));
+
+                button.classList.add("active");
+
+                updatePerformanceChart(
+                    aggregatePlayers(getFilteredRecords())
+                );
+
+            });
+
+        });
+
+    // Initialize dashboard
+    updateDashboard();
+
+</script>
+
+{% endblock %}

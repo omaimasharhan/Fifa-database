@@ -1,45 +1,47 @@
-/* General page styling */
+
+/* ========================================
+   PLAYERS PAGE
+======================================== */
+
 * {
     box-sizing: border-box;
 }
 
-html, body {
-    margin: 0;
-    padding: 0;
-    width: 100%;
-    background-color: #031322;
-    color: white;
+body {
+    background-color: #091120;
+    color: #ffffff;
     font-family: Arial, sans-serif;
 }
 
-/* Navigation bar */
-.navbar {
-    background-color: #031322;
-    border-bottom: 1px solid #D4AF37;
+/* Highlight active navigation link */
+
+.nav-links a[href="/players"] {
+    color: #ddb968;
 }
 
-.navbar .logo {
-    color: #D4AF37;
-}
+/* ========================================
+   STADIUM BANNER
+======================================== */
 
-.nav-links a:hover {
-    color: #D4AF37;
-}
-
-/* Stadium banner */
 .banner {
     width: 100%;
     height: auto;
     position: relative;
     overflow: hidden;
+    margin: 0 0 35px;
+    padding: 0;
+    border-radius: 14px;
+    border: 1px solid #263d55;
 }
 
 .banner img {
+    display: block;
     width: 100%;
     height: auto;
     object-fit: contain;
-    display: block;
+    padding: 0;
 }
+
 .banner-text {
     position: absolute;
     top: 50%;
@@ -49,189 +51,297 @@ html, body {
 }
 
 .banner-text h1 {
-    color: white;
-    font-size: 48px;
+    color: #ffffff;
+    font-size: clamp(24px, 3.5vw, 48px);
+    font-weight: 800;
     margin: 0 0 15px;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
 }
 
 .banner-text p {
     font-size: 18px;
-    margin: 8px 0;
+    color: #ffffff;
+    margin: 6px 0;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
 }
 
-/* Main container */
+/* ========================================
+   MAIN CONTENT
+======================================== */
+
 .players-container {
-    width: 90%;
+    width: 100%;
     max-width: 1400px;
     margin: 30px auto;
-    flex: 1;
 }
 
 .section-title {
-    color: #D4AF37;
+    color: #ddb968;
     font-size: 28px;
+    font-weight: 700;
     margin-bottom: 25px;
 }
 
-/* Player position cards */
+/* ========================================
+   PLAYER POSITION CARDS
+======================================== */
+
 .position-grid {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 20px;
-    margin-bottom: 30px;
+    margin-bottom: 35px;
 }
 
 .position-card {
-    background-color: #081b2b;
-    border: 1px solid #263849;
-    border-radius: 12px;
-    padding: 20px;
+    background: #ffffff;
+    border: 2px solid transparent;
+    border-radius: 14px;
+    padding: 25px 20px;
     text-align: center;
-    transition: 0.2s;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.12);
 }
 
-.position-card:hover {
-    border-color: #D4AF37;
-    transform: translateY(-4px);
+.position-card::before {
+    font-family: "Font Awesome 6 Free";
+    font-weight: 900;
+    font-size: 32px;
+    color: #c49b42;
+    display: block;
+    margin-bottom: 15px;
+}
+
+/* Position icons */
+
+.position-card:nth-child(1)::before {
+    content: "\f3ed";
+}
+
+.position-card:nth-child(2)::before {
+    content: "\f132";
+}
+
+.position-card:nth-child(3)::before {
+    content: "\f0e8";
+}
+
+.position-card:nth-child(4)::before {
+    content: "\f1e3";
 }
 
 .position-card h2 {
-    color: #D4AF37;
-    font-size: 30px;
-    margin: 5px 0 10px;
+    color: #10243a;
+    font-size: 24px;
+    margin: 5px 0 8px;
 }
 
 .position-card p {
-    color: #9CAAB8;
+    color: #526174;
     font-size: 15px;
     margin: 0;
 }
 
-/* Search and filter controls */
+.position-card h3 {
+    color: #10243a;
+    font-size: 30px;
+    font-weight: 800;
+    margin: 15px 0 0;
+}
+
+.position-card:hover {
+    border-color: #ddb968;
+    transform: translateY(-5px);
+}
+
+.position-card.active {
+    background-color: #f5e5bc;
+    border-color: #ddb968;
+    box-shadow: 0 0 18px rgba(221, 185, 104, 0.25);
+}
+
+/* ========================================
+   SEARCH AND FILTERS
+======================================== */
+
 .player-controls {
     display: flex;
     align-items: center;
     flex-wrap: wrap;
     gap: 15px;
-    margin-bottom: 20px;
+    padding: 22px;
+    margin-bottom: 25px;
+    background-color: #10243a;
+    border: 1px solid #263d55;
+    border-radius: 14px;
+}
+
+.player-controls input,
+.player-controls select {
+    background-color: #061426;
+    color: #ffffff;
+    border: 1px solid #263d55;
+    border-radius: 8px;
+    padding: 14px 16px;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s;
 }
 
 .player-controls input {
     flex: 1;
     min-width: 220px;
-    padding: 14px 20px;
-    background-color: #102436;
-    color: white;
-    border: 1px solid #344657;
-    border-radius: 30px;
-    font-size: 15px;
 }
 
 .player-controls input::placeholder {
-    color: #9CAAB8;
+    color: #a8b5c5;
 }
 
 .player-controls select {
-    padding: 14px;
-    background-color: #102436;
-    color: white;
-    border: 1px solid #344657;
-    border-radius: 8px;
-    font-size: 14px;
+    min-width: 180px;
     cursor: pointer;
+}
+
+.player-controls input:focus,
+.player-controls select:focus {
+    border-color: #ddb968;
 }
 
 .player-controls button {
-    background-color: #D4AF37;
-    color: #031322;
-    padding: 14px 20px;
+    background-color: #ddb968;
+    color: #061426;
     border: none;
     border-radius: 8px;
-    font-weight: bold;
+    padding: 14px 22px;
+    font-weight: 700;
     cursor: pointer;
+    transition: background-color 0.2s;
 }
 
 .player-controls button:hover {
-    background-color: #E5C65A;
+    background-color: #f0d18b;
 }
 
-/* Player counter */
+/* ========================================
+   PLAYER COUNTER
+======================================== */
+
 .player-count {
-    color: #9CAAB8;
-    font-size: 15px;
-    margin-bottom: 15px;
+    color: #ddb968;
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 18px;
 }
 
-/* Player table */
+/* ========================================
+   PLAYER DIRECTORY TABLE
+======================================== */
+
 .player-table-container {
     overflow-x: auto;
-    border: 1px solid #263849;
-    border-radius: 12px;
+    border: 1px solid #263d55;
+    border-radius: 14px;
 }
 
 .player-table {
     width: 100%;
     border-collapse: collapse;
-    background-color: #081b2b;
-    color: white;
+    background-color: #10243a;
+    color: #ffffff;
+    margin: 0;
 }
 
 .player-table th {
-    background-color: #102436;
-    color: #D4AF37;
-    padding: 18px;
+    background-color: #061426;
+    color: #ddb968;
+    padding: 20px 18px;
     text-align: left;
-    border-bottom: 1px solid #344657;
+    font-size: 14px;
+    font-weight: 700;
+    border: none;
+    border-bottom: 1px solid #263d55;
 }
 
 .player-table td {
-    padding: 16px 18px;
-    border-bottom: 1px solid #263849;
+    padding: 17px 18px;
+    border: none;
+    border-bottom: 1px solid #263d55;
     background-color: transparent;
-    color: white;
+    color: #e4eaf1;
+    font-size: 14px;
 }
 
 .player-table tbody tr:nth-child(even) {
-    background-color: #0D2233;
+    background-color: #0d1e31;
 }
 
 .player-table tbody tr:hover {
-    background-color: #193247;
+    background-color: #162f49;
 }
+
+.player-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* Clickable player names */
 
 .player-name {
-    font-weight: bold;
+    font-weight: 700;
 }
 
-/* Position labels */
+.player-name a {
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 700;
+    transition: color 0.2s;
+}
+
+.player-name a:hover {
+    color: #ddb968;
+    text-decoration: underline;
+}
+
+/* Position badges */
+
 .position-label {
     display: inline-block;
-    background-color: #193247;
-    color: #D4AF37;
+    background-color: rgba(221, 185, 104, 0.10);
+    color: #ddb968;
+    border: 1px solid rgba(221, 185, 104, 0.25);
     padding: 6px 12px;
-    border-radius: 6px;
-    font-size: 13px;
-    font-weight: bold;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
 }
 
-/* Country flags - for our next step */
+/* Country flags */
+
 .player-flag {
-    width: 30px;
-    height: 20px;
+    width: 32px;
+    height: 22px;
     object-fit: cover;
-    border-radius: 3px;
+    border-radius: 4px;
     vertical-align: middle;
-    margin-right: 8px;
+    margin-right: 10px;
 }
 
-/* No results message */
+/* ========================================
+   NO RESULTS
+======================================== */
+
 #noResults {
     text-align: center;
     padding: 40px;
-    color: #9CAAB8;
+    color: #c2ccda;
+    background-color: #10243a;
+    border-radius: 12px;
 }
 
-/* Pagination */
+/* ========================================
+   PAGINATION
+======================================== */
+
 .pagination {
     display: flex;
     justify-content: center;
@@ -241,17 +351,25 @@ html, body {
 }
 
 .pagination button {
-    background-color: #102436;
-    color: white;
-    border: 1px solid #344657;
+    background-color: #10243a;
+    color: #ffffff;
+    border: 1px solid #263d55;
     border-radius: 8px;
-    padding: 10px 15px;
+    padding: 11px 16px;
     cursor: pointer;
+    transition: all 0.2s;
+}
+
+.pagination button:hover:not(:disabled) {
+    border-color: #ddb968;
+    color: #ddb968;
 }
 
 .pagination button.active {
-    background-color: #D4AF37;
-    color: #031322;
+    background-color: #ddb968;
+    color: #061426;
+    border-color: #ddb968;
+    font-weight: 700;
 }
 
 .pagination button:disabled {
@@ -261,49 +379,22 @@ html, body {
 
 #pageInfo {
     text-align: center;
-    color: #9CAAB8;
+    color: #c2ccda;
+    font-size: 14px;
     margin-bottom: 30px;
 }
 
-/* Footer */
-footer {
-    background-color: #031322;
-    color: white;
-    border-top: 1px solid #D4AF37;
-    text-align: center;
-    padding: 20px;
-    margin-top: auto;
-}
+/* ========================================
+   RESPONSIVE DESIGN
+======================================== */
 
-footer p {
-    margin: 5px 0;
-    font-size: 14px;
-}
-
-/* Responsive layout */
 @media (max-width: 900px) {
     .position-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-    .banner-text h1 {
-        font-size: 32px;
-    }
-
     .player-controls input {
         width: 100%;
-    }
-}
-
-@media (max-width: 500px) {
-    .player-controls {
-        flex-direction: column;
-        align-items: stretch;
-    }
-
-    .player-table th,
-    .player-table td {
-        padding: 12px;
     }
 
     .banner-text p {
@@ -311,30 +402,39 @@ footer p {
     }
 }
 
-.position-card {
-    cursor: pointer;
-}
+@media (max-width: 500px) {
+    .player-controls {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 15px;
+    }
 
-.position-card.active {
-    border-color: #D4AF37;
-    background-color: #193247;
-    box-shadow: 0 0 12px rgba(212, 175, 55, 0.15);
-}
+    .player-controls input,
+    .player-controls select {
+        width: 100%;
+        min-width: 0;
+    }
 
-.position-card h3 {
-    font-size: 24px;
-    color: white;
-    margin: 15px 0 0;
-}
+    .player-table th,
+    .player-table td {
+        padding: 12px;
+    }
 
-.player-name a {
-    color: white;
-    text-decoration: none;
-    font-weight: bold;
-    transition: 0.2s;
-}
+    .banner-text h1 {
+        font-size: 18px;
+        margin-bottom: 5px;
+    }
 
-.player-name a:hover {
-    color: #D4AF37;
-    text-decoration: underline;
+    .banner-text p {
+        font-size: 11px;
+        margin: 2px 0;
+    }
+
+    .position-card {
+        padding: 18px 12px;
+    }
+
+    .position-card h3 {
+        font-size: 24px;
+    }
 }
