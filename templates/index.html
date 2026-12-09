@@ -1,4 +1,3 @@
-
 {% extends "base.html" %}
 
 {% block title %}Home | FIFA World Cup Database{% endblock %}
@@ -7,30 +6,24 @@
 
 <!-- Hero Section -->
 <section class="hero">
+        <img src="{{ url_for('static', filename='images/ff.png') }}" alt="FIFA World Cup Stadium">
+    
+        <div class="hero-text">
+            <h1>FIFA World Cup</h1>
+            
+            <p class="hero-description">
+                Explore national teams, players, match results, tournament 
+                <br>
+                information and player statistics from the FIFA World Cup.
+            </p>
 
-    <div class="hero-content">
-        <span class="hero-subtitle">THE WORLD'S GREATEST FOOTBALL TOURNAMENT</span>
+            <a href="/worldcup" class="hero-button">Explore the Database →</a>
 
-        <h1>FIFA World Cup</h1>
+        </div>
 
-        <p class="hero-description">
-            Explore national teams, players, match results,
-            tournament information and player statistics
-            from the FIFA World Cup.
-        </p>
-
-        <a href="/worldcup" class="hero-button">
-            Explore the Database →
-        </a>
-    </div>
-
-    <div class="hero-image">
-        <img src="{{ url_for('static', filename='images/slideshow.jpeg') }}"
-             alt="FIFA World Cup trophy in a football stadium">
     </div>
 
 </section>
-
 
 <!-- Explore Section -->
 <h2 class="section-title">Explore the World Cup</h2>

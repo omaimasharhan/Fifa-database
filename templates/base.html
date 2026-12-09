@@ -11,6 +11,10 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 
     <link rel="stylesheet" href="{{ url_for('static', filename='tournaments.css') }}">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='teams.css') }}">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='tournaments_details.css') }}">
     {% block extra_css %}{% endblock %}
 
 </head>
@@ -34,7 +38,6 @@
                 </div>
             </a>
             
-
             <div class="nav-links">
                 <a href="/">Home</a>
                 <a href="/worldcup">Tournaments</a>
@@ -51,11 +54,6 @@
         {% block content %}
         {% endblock %}
     </main>
-
-    <footer>
-        <p>FIFA World Cup Database | CSCI 39500</p>
-        <p>Developed by Sumaiya Ahona & Omaima Sharhan</p>
-    </footer>
 
 </body>
 </html>

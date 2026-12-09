@@ -1,73 +1,121 @@
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>Teams</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='teams.css') }}">
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            margin: 40px;
-        }
+{% extends "base.html" %}
 
-        h1 {
-            margin-bottom: 10px;
-        }
+{% block title %}National Teams{% endblock %}
 
-        table {
-            border-collapse: collapse;
-            width: 100%;
-        }
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='teams.css') }}">
+{% endblock %}
 
-        th, td {
-            border: 1px solid #444;
-            padding: 8px 12px;
-            text-align: left;
-        }
+{% block content %}
 
-        th {
-            background-color: #f2f2f2;
-        }
-    </style>
-</head>
-<body>
+<!-- Flag Code Mapping -->
+{% set flags = {
+    "USA": "us", "MEX": "mx", "CAN": "ca", "ARG": "ar", "BRA": "br",
+    "COL": "co", "ECU": "ec", "PAR": "py", "URU": "uy", "CHL": "cl",
+    "BOL": "bo", "PER": "pe", "CRI": "cr", "CUB": "cu", "HAI": "ht",
+    "HND": "hn", "SLV": "sv", "PAN": "pa", "JAM": "jm", "TTO": "tt",
+    "CUW": "cw", "AUT": "at", "BEL": "be", "BIH": "ba", "CRO": "hr",
+    "CZE": "cz", "DNK": "dk", "ENG": "gb-eng", "FRA": "fr", "GER": "de",
+    "GRC": "gr", "HUN": "hu", "ISL": "is", "ITA": "it", "NED": "nl",
+    "NOR": "no", "POL": "pl", "POR": "pt", "IRL": "ie", "ROU": "ro",
+    "RUS": "ru", "SCO": "gb-sct", "SRB": "rs", "SVK": "sk", "SVN": "si",
+    "ESP": "es", "SWE": "se", "SUI": "ch", "TUR": "tr", "UKR": "ua",
+    "WAL": "gb-wls", "NIR": "gb-nir", "ALG": "dz", "AGO": "ao", "CMR": "cm",
+    "CPV": "cv", "COD": "cd", "CIV": "ci", "EGY": "eg", "GHA": "gh",
+    "MAR": "ma", "NGA": "ng", "SEN": "sn", "RSA": "za", "TUN": "tn",
+    "TGO": "tg", "AUS": "au", "CHN": "cn", "IRN": "ir", "IRQ": "iq",
+    "JPN": "jp", "JOR": "jo", "KOR": "kr", "PRK": "kp", "KSA": "sa",
+    "QAT": "qa", "ARE": "ae", "UZB": "uz", "ISR": "il", "NZL": "nz",
+    "URS": "su", "YUG": "rs", "TCH": "cz", "DDR": "de", "FRG": "de",
+    "ZAI": "cd", "INP": "id", "SCG": "rs", "KWT": "kw", "BGR": "bg",
+    "DEU": "de", "CSK": "cz"
 
-    <div class="banner">
-        <img src="{{ url_for('static', filename='images/teamPage.png') }}" alt="Explore page banner">
+} %}
 
-        <div class="banner-text">
-            <h2> National Teams</h2>
-            <p>Discover the nations competing in the FIFA World Cup.</p>
-        </div>
 
+<!-- Stadium Banner -->
+<div class="banner">
+    <img src="{{ url_for('static', filename='images/teamPage.png') }}" alt="Explore page banner">
+
+    <div class="banner-text">
+        <h1> NATIONAL TEAMS</h1>
     </div>
 
+</div>
 
-    <div class = "search">
-        <input type="text" placeholder="Search teams..." id ="searchInput">
-        <button type="button">Search</button>
-    </div>
+<!-- Main Layout -->
 
+<div class="team-layout">
+    <aside class="filter-panel">
+
+    <h2>Filter</h2>
+
+    <label for="con">Confederations</label>
+    <select id="con">
+        <option value="">All Confederations</option>
+
+        {% for con in rows | map(attribute='confederation') | reject('none') | unique | sort %}
+            <option value="{{con}}">{{con}}</option>
+        {% endfor %}
+    </select>
+
+    <label for="rank">Ranking</label>
+    <select id="rank">
+        <option value="">All Rankings</option>
+
+        {% for rank in range(1, 100, 10) %}
+            <option value="{{ rank }}">{{ rank }}–{{ rank + 9 }}</option>
+         {% endfor %}
+    </select>
+
+    <button type="button" id="applyFilters">
+        Apply Filters
+    </button>
+
+    <button type="button" id="clearFilters" class="clear-button">
+        Clear Filters
+    </button>
+
+
+</aside>
+
+<div class="teams-content">
+    <!-- Search Bar -->
+<div class = "search-bar">
+    <input type="search" placeholder="Search teams..." id ="searchInput">
+
+</div>
 
 <div class="teams-container">
 
-    {% for item in teams %}
-
+    {% for row in rows %}
         <div class="team-card">
+            {% set code = flags.get(row["fifa_code"]) %}
 
-            {% if item.flag %}
+            {% if code %}
                 <img
-                    src="https://flagcdn.com/w80/{{ item.flag }}.png"
-                    alt="{{ item.team.team_name }} flag">
+                    src="https://flagcdn.com/w80/{{ code }}.png"
+                    alt="{{ row['team_name'] }} flag">
 
             {% else %}
-                <p>NULL</p>
+                <p>Flag unavailable</p>
             {% endif %}
 
-            <h3>{{ item.team.team_name }}</h3>
+            <h3>{{ row["team_name"]}}</h3>
+            <p>{{ row["confederation"] }}</p>
+            
+            <div class="team-stats">
+                <div class="stat">
+                    <h4>World Cup Titles</h4>
+                    <p>{{ row["titles"] }}</p>
+                </div>
 
-            <p>{{ item.team.confederation }}</p>
+                <div class="stat">
+                    <h4>Last Won</h4>
+                    <p>{{ row["last_won"] if row["last_won"] else "—" }}</p>
+                </div>
+        </div>
 
         </div>
 
@@ -75,11 +123,11 @@
 
 </div>
 
+{% endblock %}
 
 
+</div>
 
 
-
-</body>
-</html>
-
+</div>
+ 

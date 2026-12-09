@@ -1,4 +1,3 @@
-
 {% extends "base.html" %}
 
 {% block title %}World Cup Tournaments{% endblock %}
@@ -8,13 +7,10 @@
 <!-- Stadium Banner -->
 <section class="banner">
 
-    <img src="{{ url_for('static', filename='images/fifa.jpg') }}"
-         alt="World Cup Stadium">
+    <img src="{{ url_for('static', filename='images/fifa.jpg') }}" alt="World Cup Stadium">
 
     <div class="banner-text">
         <h1>WORLD CUP TOURNAMENTS</h1>
-        <p>Explore the history, host nations and champions</p>
-        <p>of the world's greatest football tournament.</p>
     </div>
 
 </section>
@@ -68,7 +64,6 @@
 
     </aside>
 
-
     <!-- Tournament Section -->
     <section class="tournament-content">
 
@@ -88,33 +83,13 @@
 
         <!-- Country Flag Mapping -->
         {% set flags = {
-            'United States': 'us',
-            'USA': 'us',
-            'Canada': 'ca',
-            'Mexico': 'mx',
-            'Qatar': 'qa',
-            'Russia': 'ru',
-            'Brazil': 'br',
-            'South Africa': 'za',
-            'Germany': 'de',
-            'West Germany': 'de',
-            'South Korea': 'kr',
-            'Korea Republic': 'kr',
-            'Korea': 'kr',
-            'Republic of Korea': 'kr',
-            'Korea DPR': 'kp',
-            'Japan': 'jp',
-            'France': 'fr',
-            'Italy': 'it',
-            'Spain': 'es',
-            'Argentina': 'ar',
-            'England': 'gb-eng',
-            'Chile': 'cl',
-            'Sweden': 'se',
-            'Switzerland': 'ch',
-            'Uruguay': 'uy'
+            'United States': 'us','USA': 'us','Canada': 'ca','Mexico': 'mx',
+            'Qatar': 'qa','Russia': 'ru','Brazil': 'br','South Africa': 'za',
+            'Germany': 'de','West Germany': 'de','South Korea': 'kr','Korea Republic': 'kr',
+            'Korea': 'kr','Republic of Korea': 'kr','Korea DPR': 'kp','Japan': 'jp','France': 'fr',
+            'Italy': 'it','Spain': 'es','Argentina': 'ar','England': 'gb-eng','Chile': 'cl',
+            'Sweden': 'se','Switzerland': 'ch','Uruguay': 'uy'
         } %}
-
 
         <!-- Tournament Cards -->
         <div class="tournaments-container">
@@ -157,7 +132,6 @@
 
                 </div>
 
-
                 <!-- Host Country Name -->
                 <div class="host-country">
                     {{ row["host_country"] }}
@@ -167,9 +141,7 @@
                 <!-- Champion Section -->
                 <div class="champion">
 
-                    <div class="champion-label">
-                        🏆 Champion
-                    </div>
+                    <div class="champion-label">🏆 Champion</div>
 
                     <div class="champion-name">
 
@@ -197,18 +169,14 @@
 
         </div>
 
-
         <!-- Pagination -->
         <div class="pagination" id="pagination"></div>
 
-        <p id="pageInfo"
-           style="text-align: center; color: #9CAAB8;">
-        </p>
-
+        <!-- Page Info -->
+        <p id="pageInfo" class="page-info"></p>
 
         <!-- No Results Message -->
-        <p id="noResults"
-           style="display: none; text-align: center; padding: 40px; color: #9CAAB8;">
+        <p id="noResults" class="no-results">
             No tournaments found. Try another search or clear your filters.
         </p>
 
@@ -236,7 +204,6 @@
     const itemsPerPage = 10;
     let currentPage = 1;
     let filteredCards = [...cards];
-
 
     // Search and filter tournaments
     function filterTournaments() {
@@ -279,7 +246,6 @@
 
     }
 
-
     // Display tournaments for the current page
     function displayPage() {
 
@@ -310,7 +276,6 @@
 
     }
 
-
     // Create pagination buttons
     function createPagination() {
 
@@ -324,7 +289,6 @@
             return;
         }
 
-
         // Previous button
         const previous = document.createElement("button");
 
@@ -337,7 +301,6 @@
         });
 
         pagination.appendChild(previous);
-
 
         // Numbered page buttons
         for (let i = 1; i <= totalPages; i++) {
@@ -359,7 +322,6 @@
 
         }
 
-
         // Next button
         const next = document.createElement("button");
 
@@ -374,7 +336,6 @@
         pagination.appendChild(next);
 
     }
-
 
     // Search automatically while typing
     searchInput.addEventListener("input", filterTournaments);
@@ -398,8 +359,6 @@
 
         });
 
-
-    // Initialize the page
     filterTournaments();
 
 </script>

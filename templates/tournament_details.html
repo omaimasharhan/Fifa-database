@@ -1,131 +1,111 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+{% extends "base.html" %}
 
-    <title>{{ tournament["worldcup_year"] }} FIFA World Cup</title>
+{% block title %}World Cup Tournament Details{% endblock %}
 
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
-    <link rel="stylesheet" href="{{ url_for('static', filename='tournaments.css') }}">
-    <link rel="stylesheet" href="{{ url_for('static', filename='tournament_details.css') }}">
-</head>
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='tournament_details.css') }}">
+{% endblock %}
 
-<body>
+{% block content %}
 
-    <!-- Stadium Banner -->
-    <section class="banner">
+<div class="details-container">
 
-        <img src="{{ url_for('static', filename='images/fifa.png') }}"
-             alt="World Cup Stadium">
+    <!-- Back Button -->
+    <a href="/worldcup" class="back-button">
+        ← Back to Tournaments
+    </a>
 
-        <div class="banner-text">
+    <!-- Overview -->
+    <h2 class="section-title">Tournament Overview</h2>
 
-            <h1>{{ tournament["worldcup_year"] }} FIFA WORLD CUP</h1>
+    <div class="overview-grid">
 
-            <p>Hosted by {{ tournament["host_country"] }}</p>
-
+        <div class="overview-card">
+            <div class="overview-icon">
+                <i class="fa-regular fa-calendar"></i>
+            </div>
+            <h3>Tournament Year</h3>
+            <p>{{ tournament["worldcup_year"] }}</p>
         </div>
 
-    </section>
-
-    <main class="details-container">
-
-        <!-- Back Button -->
-        <a href="/worldcup" class="back-button">
-            ← Back to Tournaments
-        </a>
-
-        <!-- Tournament Overview -->
-        <h2 class="section-title">Tournament Overview</h2>
-
-        <div class="overview-grid">
-
-            <div class="overview-card">
-                <div class="overview-icon">📅</div>
-                <h3>Tournament Year</h3>
-                <p>{{ tournament["worldcup_year"] }}</p>
+        <div class="overview-card">
+            <div class="overview-icon">
+                <i class="fa-solid fa-earth-americas"></i>
             </div>
-
-            <div class="overview-card">
-                <div class="overview-icon">🌍</div>
-                <h3>Host Country</h3>
-                <p>{{ tournament["host_country"] }}</p>
-            </div>
-
-            <div class="overview-card">
-                <div class="overview-icon">🏆</div>
-                <h3>Champion</h3>
-                <p>{{ tournament["winner_name"] or "Not Recorded" }}</p>
-            </div>
-
-            <div class="overview-card">
-                <div class="overview-icon">⚽</div>
-                <h3>Recorded Matches</h3>
-                <p>{{ matches|length }}</p>
-            </div>
-
+            <h3>Host Country</h3>
+            <p>{{ tournament["host_country"] }}</p>
         </div>
 
-        <!-- Tournament Matches -->
-        <h2 class="section-title">Tournament Matches</h2>
-
-        {% if matches %}
-
-        <div class="match-table-container">
-
-            <table class="match-table">
-
-                <thead>
-                    <tr>
-                        <th>Home Team</th>
-                        <th>Score</th>
-                        <th>Away Team</th>
-                        <th>Stage</th>
-                        <th>Location</th>
-                    </tr>
-                </thead>
-
-                <tbody>
-
-                    {% for match in matches %}
-
-                    <tr>
-                        <td>{{ match["home_team"] }}</td>
-
-                        <td class="match-score">
-                            {{ match["home_score"] if match["home_score"] is not none else "-" }}
-                            :
-                            {{ match["away_score"] if match["away_score"] is not none else "-" }}
-                        </td>
-
-                        <td>{{ match["away_team"] }}</td>
-
-                        <td>{{ match["match_stage"] or "Not Recorded" }}</td>
-
-                        <td>{{ match["match_location"] or "Not Recorded" }}</td>
-                    </tr>
-
-                    {% endfor %}
-
-                </tbody>
-
-            </table>
-
+        <div class="overview-card">
+            <div class="overview-icon">
+                <i class="fa-solid fa-trophy"></i>
+            </div>
+            <h3>Champion</h3>
+            <p>{{ tournament["winner_name"] or "Not Recorded" }}</p>
         </div>
 
-        {% else %}
+        <div class="overview-card">
+            <div class="overview-icon">
+                <i class="fa-solid fa-futbol"></i>
+            </div>
+            <h3>Recorded Matches</h3>
+            <p>{{ matches|length }}</p>
+        </div>
 
-        <p>No match information available for this tournament.</p>
+    </div>
 
-        {% endif %}
+    <!-- Matches -->
 
-    </main>
+    {% if matches %}
 
-    <footer>
-        <p>FIFA World Cup Database | CSCI 39500</p>
-        <p>Developed by Sumaiya Ahona & Omaima Sharhan</p>
-    </footer>
+    <div class="match-table-container">
 
-</body>
-</html>
+        <table class="match-table">
+
+            <thead>
+                <tr>
+                    <th>Home Team</th>
+                    <th>Score</th>
+                    <th>Away Team</th>
+                    <th>Stage</th>
+                    <th>Location</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for match in matches %}
+
+                <tr>
+                    <td>{{ match["home_team"] }}</td>
+
+                    <td class="match-score">
+                        {{ match["home_score"] if match["home_score"] is not none else "-" }}
+                        :
+                        {{ match["away_score"] if match["away_score"] is not none else "-" }}
+                    </td>
+
+                    <td>{{ match["away_team"] }}</td>
+
+                    <td>{{ match["match_stage"] or "Not Recorded" }}</td>
+
+                    <td>{{ match["match_location"] or "Not Recorded" }}</td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    {% else %}
+
+    <p class="no-matches">No match information available for this tournament.</p>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

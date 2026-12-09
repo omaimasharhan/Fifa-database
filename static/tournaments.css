@@ -12,50 +12,50 @@ html, body {
    
 }
 
+.container:has(.banner) {
+    margin-top: 0;
+}
+
 /* Stadium banner */
 .banner {
     width: 100vw;
-    height: auto;
-    position: relative;
-    overflow: hidden;
     margin-left: calc(50% - 50vw);
     margin-right: calc(50% - 50vw);
-    padding-top: 0;
-    padding-bottom: 30px;
+    padding-top: 0px;
     border-radius: 0;
+    padding-bottom: 20px;
 }
 
 .banner img {
     display: block;
     width: 100%;
-    height: auto;
-    object-fit: contain;
+    height: 380px;
+    object-fit: cover;
+    object-position: 50% 80%;
     padding-top: 0;
+    border-bottom: 1px solid #ddb968;
 }
 
 .banner-text {
     position: absolute;
-    top: 40%;
+    top: 45%;
     left: 3%;
     transform: translateY(-50%);
     color: white;
 }
 
 .banner-text h1 {
-    font-size: 40px;
+    font-size: 30px;
     margin: 0 0 15px;
     color: white;
 }
 
-.banner-text p {
-    font-size: 18px;
-}
 
 /* Main page layout */
 .tournament-layout {
     display: flex;
-    gap: 25px;
-    padding: 10px;
+    gap: 30px;
+    padding: 15px;
     align-items: flex-start;
 }
 
@@ -83,11 +83,12 @@ html, body {
 
 .filter-panel select {
     width: 100%;
-    padding: 12px;
+    padding: 12px 40px 12px 12px;
     background-color: #040f23a0;
     color: white;
     border: 1px solid #344657;
     border-radius: 8px;
+    
 }
 
 .filter-panel button {
@@ -104,8 +105,15 @@ html, body {
 
 .filter-panel .clear-button {
     background: transparent;
-    color: white;
+    color: rgba(255, 255, 255, 0.455);
     margin-top: 10px;
+}
+
+#applyFilters:hover {
+    transform: translateY(-2px);
+    background-color: #f3ad0a;
+
+
 }
 
 /* Tournament content */
@@ -118,17 +126,18 @@ html, body {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 0px;
-    margin-bottom: 25px;
+    gap: 15px;
+    margin-bottom: 30px;
 }
 
 .search-bar input {
     width: 60%;
     padding: 14px 20px;
-    background-color: #06142eb1;
+    background-color: #06142e;
     color: white;
     border: 1px solid #344657;
     border-radius: 30px;
+    outline: none;
 }
 
 
@@ -137,7 +146,7 @@ html, body {
 .tournaments-container {
     display: grid;
     grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: 18px;
+    gap: 24px;
 }
 
 .tournament-card {
@@ -209,6 +218,18 @@ html, body {
 .pagination button.active {
     background-color: #D4AF37;
     color: #031322;
+}
+
+.page-info {
+    text-align: center;
+    color: #9CAAB8;
+}
+
+.no-results {
+    display: none;
+    text-align: center;
+    padding: 40px;
+    color: #9CAAB8;
 }
 
 /* Responsive layout */
@@ -292,6 +313,7 @@ html, body {
 
 .search-bar input::placeholder {
     color: #9CAAB8;
+    opacity: 1;
 }
 
 /* Country flags */
@@ -328,18 +350,4 @@ html, body {
     border-radius: 2px;
 }
 
-/* Footer styling */
-footer {
-    background-color: #040d1f;
-    color: white;
-    border-top: 1px solid #D4AF37;
-    text-align: center;
-    padding: 20px;
-    margin-top: auto;
-}
-
-footer p {
-    margin: 5px 0;
-    font-size: 14px;
-}
 
