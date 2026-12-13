@@ -314,7 +314,46 @@ def player_statistics(player_id):
         flag_codes=flag_codes
     )
 
+# RESTful API endpoints
 
+@app.route("/api/teams", methods=["GET"])
+def api_teams():
+    conn = get_db_connection()
+    rows = conn.execute("SELECT * FROM Team").fetchall()
+    conn.close()
+    return jsonify([dict(row) for row in rows])
+
+
+@app.route("/api/players", methods=["GET"])
+def api_players():
+    conn = get_db_connection()
+    rows = conn.execute("SELECT * FROM Player").fetchall()
+    conn.close()
+    return jsonify([dict(row) for row in rows])
+
+
+@app.route("/api/worldcups", methods=["GET"])
+def api_worldcups():
+    conn = get_db_connection()
+    rows = conn.execute("SELECT * FROM WorldCup").fetchall()
+    conn.close()
+    return jsonify([dict(row) for row in rows])
+
+
+@app.route("/api/matches", methods=["GET"])
+def api_matches():
+    conn = get_db_connection()
+    rows = conn.execute("SELECT * FROM Match").fetchall()
+    conn.close()
+    return jsonify([dict(row) for row in rows])
+
+
+@app.route("/api/statistics", methods=["GET"])
+def api_statistics():
+    conn = get_db_connection()
+    rows = conn.execute("SELECT * FROM PlayerStatistic").fetchall()
+    conn.close()
+    return jsonify([dict(row) for row in rows])
 
 if __name__ == "__main__":
     app.run(debug=True)
