@@ -1,4 +1,3 @@
-
 {% extends "base.html" %}
 
 {% block title %}
@@ -12,35 +11,15 @@
 {% block content %}
 
 <section class="banner">
-    <img src="{{ url_for('static', filename='images/teamPage.png') }}"
+    <img src="{{ url_for('static', filename='images/match.png') }}"
          alt="World Cup Stadium">
 
     <div class="banner-text">
         <h1>WORLD CUP MATCHES</h1>
-        <p>Explore historic matches and unforgettable moments.</p>
     </div>
 </section>
 
 <div class="matches-container">
-
-    <section class="match-summary">
-
-        <div class="summary-card">
-            <h2>{{ rows | length }}</h2>
-            <p>Total Matches</p>
-        </div>
-
-        <div class="summary-card">
-            <h2 id="tournamentTotal">0</h2>
-            <p>Tournaments</p>
-        </div>
-
-        <div class="summary-card">
-            <h2 id="teamTotal">0</h2>
-            <p>National Teams</p>
-        </div>
-
-    </section>
 
     <section class="match-filters">
 
@@ -143,8 +122,6 @@
     <div class="pagination" id="pagination"></div>
     <p class="page-info" id="pageInfo"></p>
 
-</main>
-
 </div>
 
 <script>
@@ -167,9 +144,7 @@
         if (card.dataset.stage) stages.add(card.dataset.stage);
     });
 
-    document.getElementById("tournamentTotal").textContent = years.size;
-    document.getElementById("teamTotal").textContent = teams.size;
-
+ 
     function addOptions(select, values) {
         values.forEach(value => {
             const option = document.createElement("option");

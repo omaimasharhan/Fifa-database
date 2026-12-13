@@ -162,14 +162,14 @@ html, body {
 }
 
 .team-card:hover {
-    border-color: #D4AF37;
+    border-color: #f3ad0a;
     transform: translateY(-4px);
 }
 
 /* Team flags */
 .team-card img {
-    width: 48px;
-    height: 32px;
+    width: 66px;
+    height: 44px;
     object-fit: cover;
     border-radius: 4px;
     border: 1px solid #344657;
@@ -202,6 +202,21 @@ html, body {
     margin-top: auto;
     padding-top: 15px;
     border-top: 1px solid #263849;
+}
+
+.team-card-link {
+    text-decoration: none;
+    color: inherit;
+    display: block;
+}
+
+.team-card {
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+.team-card:hover {
+    transform: translateY(-5px);
 }
 
 .stat {

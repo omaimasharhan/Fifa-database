@@ -1,10 +1,32 @@
-
 import sqlite3
 from flask import Flask, render_template, jsonify
 
 app = Flask(__name__)
 
 DATABASE = "fifa.db"
+
+flag_codes= {
+    "USA": "us", "MEX": "mx", "CAN": "ca", "ARG": "ar", "BRA": "br",
+    "COL": "co", "ECU": "ec", "PAR": "py", "URU": "uy", "CHL": "cl",
+    "BOL": "bo", "PER": "pe", "CRI": "cr", "CUB": "cu", "HAI": "ht",
+    "HND": "hn", "SLV": "sv", "PAN": "pa", "JAM": "jm", "TTO": "tt",
+    "CUW": "cw", "AUT": "at", "BEL": "be", "BIH": "ba", "CRO": "hr",
+    "CZE": "cz", "DNK": "dk", "ENG": "gb-eng", "FRA": "fr", "GER": "de",
+    "GRC": "gr", "HUN": "hu", "ISL": "is", "ITA": "it", "NED": "nl",
+    "NOR": "no", "POL": "pl", "POR": "pt", "IRL": "ie", "ROU": "ro",
+    "RUS": "ru", "SCO": "gb-sct", "SRB": "rs", "SVK": "sk", "SVN": "si",
+    "ESP": "es", "SWE": "se", "SUI": "ch", "TUR": "tr", "UKR": "ua",
+    "WAL": "gb-wls", "NIR": "gb-nir", "ALG": "dz", "AGO": "ao", "CMR": "cm",
+    "CPV": "cv", "COD": "cd", "CIV": "ci", "EGY": "eg", "GHA": "gh",
+    "MAR": "ma", "NGA": "ng", "SEN": "sn", "RSA": "za", "TUN": "tn",
+    "TGO": "tg", "AUS": "au", "CHN": "cn", "IRN": "ir", "IRQ": "iq",
+    "JPN": "jp", "JOR": "jo", "KOR": "kr", "PRK": "kp", "KSA": "sa",
+    "QAT": "qa", "ARE": "ae", "UZB": "uz", "ISR": "il", "NZL": "nz",
+    "URS": "su", "YUG": "rs", "TCH": "cz", "DDR": "de", "FRG": "de",
+    "ZAI": "cd", "INP": "id", "SCG": "rs", "KWT": "kw", "BGR": "bg",
+    "DEU": "de", "CSK": "cz"
+
+} 
 
 def get_db_connection():
     conn = sqlite3.connect(DATABASE)
@@ -169,25 +191,6 @@ def player_details(player_id):
         flag_codes=flag_codes
     )
 
-# @app.route("/teams")
-# def teams():
-#     conn = get_db_connection()
-
-#     rows = conn.execute("""SELECT * FROM Team""").fetchall()
-#     conn.close()
-
-#     #display team flags
-#     team_flags = []
-
-#     for team in rows:
-#         code = team["fifa_code"]
-
-#         team_flags.append({
-#             "team": team,
-#             "flag": flag_codes.get(code)  # Returns None if no flag exists
-#         })
-
-#     return render_template("teams.html", teams=team_flags)
 
 @app.route("/teams")
 def teams():
@@ -211,9 +214,39 @@ def teams():
 
     conn.close()
 
-    return render_template("teams.html", rows=rows)
+    return render_template("teams.html", rows=rows, flag_codes=flag_codes)
 
+@app.route("/teams/<int:team_id>")
+def team_details(team_id):
+    conn = get_db_connection()
 
+    team = conn.execute("""
+        SELECT
+            Team.*,
+            (
+                SELECT COUNT(*)
+                FROM WorldCup
+                WHERE WorldCup.winner_team_id = Team.team_id
+            ) AS titles,
+            (
+                SELECT MAX(WorldCup.worldcup_year)
+                FROM WorldCup
+                WHERE WorldCup.winner_team_id = Team.team_id
+            ) AS last_won
+        FROM Team
+        WHERE Team.team_id = ?
+    """, (team_id,)).fetchone()
+
+    conn.close()
+
+    if team is None:
+        return "Team not found", 404
+
+    return render_template(
+        "team_details.html",
+        team=team,
+        flag_codes=flag_codes
+    )
 
 @app.route("/matches")
 def matches():
@@ -244,8 +277,10 @@ def matches():
         flag_codes=flag_codes
     )
 
-@app.route("/playerstat")
-def player_statistics():
+
+
+@app.route("/playerstat/<int:player_id>")
+def player_statistics(player_id):
     conn = get_db_connection()
 
     rows = conn.execute("""
@@ -267,8 +302,9 @@ def player_statistics():
             ON Player.team_id = Team.team_id
         JOIN WorldCup
             ON PlayerStatistic.world_cup_id = WorldCup.world_cup_id
-        ORDER BY goals DESC, assists DESC, appearances DESC
-    """).fetchall()
+        WHERE Player.player_id = ?
+        ORDER BY WorldCup.worldcup_year DESC
+    """, (player_id,)).fetchall()
 
     conn.close()
 
@@ -277,6 +313,7 @@ def player_statistics():
         rows=rows,
         flag_codes=flag_codes
     )
+
 
 
 if __name__ == "__main__":

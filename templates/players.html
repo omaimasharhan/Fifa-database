@@ -8,16 +8,16 @@
 
 {% block content %}
 
+
+
     <!-- Stadium Banner -->
     <section class="banner">
 
-        <img src="{{ url_for('static', filename='images/teamPage.png') }}"
+        <img src="{{ url_for('static', filename='images/players.png') }}"
              alt="World Cup Stadium">
 
         <div class="banner-text">
             <h1>WORLD CUP PLAYERS</h1>
-            <p>Discover the talent behind the world's</p>
-            <p>greatest football tournament.</p>
         </div>
 
     </section>
@@ -26,30 +26,7 @@
 
         <h2 class="section-title">Explore World Cup Players</h2>
 
-        <!-- Position Cards -->
-        <div class="position-grid">
 
-            <div class="position-card">
-                <h2>GK</h2>
-                <p>Goalkeepers</p>
-            </div>
-
-            <div class="position-card">
-                <h2>DEF</h2>
-                <p>Defenders</p>
-            </div>
-
-            <div class="position-card">
-                <h2>MID</h2>
-                <p>Midfielders</p>
-            </div>
-
-            <div class="position-card">
-                <h2>FWD</h2>
-                <p>Forwards</p>
-            </div>
-
-        </div>
 
         <!-- Search and Filters -->
         <div class="player-controls">
@@ -82,10 +59,6 @@
 
         </div>
 
-        <div class="player-count" id="playerCount">
-            {{ rows|length }} Players
-        </div>
-
         <!-- Player Directory -->
         <div class="player-table-container">
 
@@ -98,6 +71,7 @@
                         <th>Position</th>
                         <th>Height</th>
                         <th>Date of Birth</th>
+                        <th>Statistics</th>
                     </tr>
                 </thead>
 
@@ -147,6 +121,12 @@
 
                         <td>
                             {{ row["date_of_birth"] or "N/A" }}
+                        </td>
+                        <td>
+                            <a href="{{ url_for('player_statistics', player_id=row['player_id']) }}"
+                            class="view-stats-btn">
+                                View Stats
+                            </a>
                         </td>
 
                     </tr>

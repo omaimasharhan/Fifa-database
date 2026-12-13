@@ -1,4 +1,3 @@
-
 {% extends "base.html" %}
 
 {% block title %}National Teams{% endblock %}
@@ -8,31 +7,6 @@
 {% endblock %}
 
 {% block content %}
-
-<!-- Flag Code Mapping -->
-{% set flags = {
-    "USA": "us", "MEX": "mx", "CAN": "ca", "ARG": "ar", "BRA": "br",
-    "COL": "co", "ECU": "ec", "PAR": "py", "URU": "uy", "CHL": "cl",
-    "BOL": "bo", "PER": "pe", "CRI": "cr", "CUB": "cu", "HAI": "ht",
-    "HND": "hn", "SLV": "sv", "PAN": "pa", "JAM": "jm", "TTO": "tt",
-    "CUW": "cw", "AUT": "at", "BEL": "be", "BIH": "ba", "CRO": "hr",
-    "CZE": "cz", "DNK": "dk", "ENG": "gb-eng", "FRA": "fr", "GER": "de",
-    "GRC": "gr", "HUN": "hu", "ISL": "is", "ITA": "it", "NED": "nl",
-    "NOR": "no", "POL": "pl", "POR": "pt", "IRL": "ie", "ROU": "ro",
-    "RUS": "ru", "SCO": "gb-sct", "SRB": "rs", "SVK": "sk", "SVN": "si",
-    "ESP": "es", "SWE": "se", "SUI": "ch", "TUR": "tr", "UKR": "ua",
-    "WAL": "gb-wls", "NIR": "gb-nir", "ALG": "dz", "AGO": "ao", "CMR": "cm",
-    "CPV": "cv", "COD": "cd", "CIV": "ci", "EGY": "eg", "GHA": "gh",
-    "MAR": "ma", "NGA": "ng", "SEN": "sn", "RSA": "za", "TUN": "tn",
-    "TGO": "tg", "AUS": "au", "CHN": "cn", "IRN": "ir", "IRQ": "iq",
-    "JPN": "jp", "JOR": "jo", "KOR": "kr", "PRK": "kp", "KSA": "sa",
-    "QAT": "qa", "ARE": "ae", "UZB": "uz", "ISR": "il", "NZL": "nz",
-    "URS": "su", "YUG": "rs", "TCH": "cz", "DDR": "de", "FRG": "de",
-    "ZAI": "cd", "INP": "id", "SCG": "rs", "KWT": "kw", "BGR": "bg",
-    "DEU": "de", "CSK": "cz"
-
-} %}
-
 
 <!-- Stadium Banner -->
 <div class="banner">
@@ -90,8 +64,15 @@
 <div class="teams-container">
 
     {% for row in rows %}
-        <div class="team-card">
-            {% set code = flags.get(row["fifa_code"]) %}
+    <a href="{{ url_for('team_details', team_id=row['team_id']) }}"
+   class="team-card-link">
+
+        <div class="team-card"
+            data-name="{{ row['team_name'] }}"
+            data-confederation="{{ row['confederation'] }}"
+            data-rank="{{ row['fifa_ranking'] }}">
+
+            {% set code = flag_codes.get(row["fifa_code"]) %}
 
             {% if code %}
                 <img
@@ -117,17 +98,159 @@
                 </div>
         </div>
 
-        </div>
+    </div>
+
+</a>
+
 
     {% endfor %}
 
 </div>
+        <!-- Pagination -->
+        <div class="pagination" id="pagination"></div>
+
+        <!-- Page Info -->
+        <p id="pageInfo" class="page-info"></p>
+
+        <!-- No Results Message -->
+        <p id="noResults" class="no-results">
+            No teams found. Try another search or clear your filters.
+        </p>
+</div>
+
+<script>
+    const searchInput = document.getElementById("searchInput");
+const confederationFilter = document.getElementById("con");
+const rankFilter = document.getElementById("rank");
+
+const cards = Array.from(document.querySelectorAll(".team-card"));
+
+const noResults = document.getElementById("noResults");
+const pagination = document.getElementById("pagination");
+const pageInfo = document.getElementById("pageInfo");
+
+const itemsPerPage = 12;
+let currentPage = 1;
+let filteredCards = [...cards];
+
+function filterTeams() {
+    const search = searchInput.value.toLowerCase().trim();
+    const confederation = confederationFilter.value;
+    const ranking = rankFilter.value;
+
+    filteredCards = cards.filter(card => {
+        const name = card.dataset.name.toLowerCase();
+        const conf = card.dataset.confederation;
+        const rank = Number(card.dataset.rank);
+
+        const matchesSearch = name.includes(search);
+
+        const matchesConfederation =
+            confederation === "" || conf === confederation;
+
+        let matchesRanking = true;
+
+        if (ranking !== "") {
+            const min = Number(ranking);
+            const max = min + 9;
+
+            matchesRanking = rank >= min && rank <= max;
+        }
+
+        return matchesSearch && matchesConfederation && matchesRanking;
+    });
+
+    currentPage = 1;
+    displayPage();
+}
+
+function displayPage() {
+    const total = filteredCards.length;
+    const start = (currentPage - 1) * itemsPerPage;
+    const end = Math.min(start + itemsPerPage, total);
+
+    cards.forEach(card => {
+        card.closest(".team-card-link").style.display = "none";
+    });
+
+    filteredCards.slice(start, end).forEach(card => {
+        card.closest(".team-card-link").style.display = "block";
+    });
+
+    noResults.style.display = total === 0 ? "block" : "none";
+
+    pageInfo.textContent = total === 0
+        ? ""
+        : `Showing ${start + 1}–${end} of ${total} teams`;
+
+    createPagination();
+}
+
+function createPagination() {
+    pagination.innerHTML = "";
+
+    const totalPages = Math.ceil(filteredCards.length / itemsPerPage);
+
+    if (totalPages <= 1) return;
+
+    const previous = document.createElement("button");
+    previous.textContent = "‹";
+    previous.disabled = currentPage === 1;
+
+    previous.addEventListener("click", () => {
+        currentPage--;
+        displayPage();
+    });
+
+    pagination.appendChild(previous);
+
+    for (let i = 1; i <= totalPages; i++) {
+        const button = document.createElement("button");
+        button.textContent = i;
+
+        if (i === currentPage) {
+            button.classList.add("active");
+        }
+
+        button.addEventListener("click", () => {
+            currentPage = i;
+            displayPage();
+        });
+
+        pagination.appendChild(button);
+    }
+
+    const next = document.createElement("button");
+    next.textContent = "›";
+    next.disabled = currentPage === totalPages;
+
+    next.addEventListener("click", () => {
+        currentPage++;
+        displayPage();
+    });
+
+    pagination.appendChild(next);
+}
+
+searchInput.addEventListener("input", filterTeams);
+
+document.getElementById("applyFilters")
+    .addEventListener("click", filterTeams);
+
+document.getElementById("clearFilters")
+    .addEventListener("click", () => {
+        searchInput.value = "";
+        confederationFilter.value = "";
+        rankFilter.value = "";
+
+        filterTeams();
+    });
+
+filterTeams();
+</script>
+
 
 {% endblock %}
 
 
-</div>
-
-
-</div>
  

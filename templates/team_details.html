@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+
+{% block title %}{{ team["team_name"] }}{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='team_details.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<div class="team-details-page">
+
+    <a href="{{ url_for('teams') }}" class="back-link">
+        <i class="fa-solid fa-arrow-left"></i> Back to National Teams
+    </a>
+
+    <div class="team-hero">
+
+        <div class="team-hero-content">
+
+            <span class="team-label">NATIONAL TEAM PROFILE</span>
+
+            <h1>{{ team["team_name"] }}</h1>
+
+            <p class="team-confederation">
+                {{ team["confederation"] }}
+            </p>
+
+            <div class="team-code">
+                FIFA CODE: {{ team["fifa_code"] }}
+            </div>
+
+        </div>
+
+        <div class="team-hero-decoration">
+            {% set code = flag_codes.get(team["fifa_code"]) %}
+
+            {% if code %}
+                <img
+                    src="https://flagcdn.com/w80/{{ code }}.png"
+                    alt="{{ team['team_name'] }} flag">
+
+            {% else %}
+                <p>Flag unavailable</p>
+            {% endif %}
+        </div>
+
+    </div>
+
+    <h2 class="section-heading">Team Overview</h2>
+
+    <div class="team-info-grid">
+
+        <div class="info-card">
+            <i class="fa-solid fa-ranking-star"></i>
+            <h3>FIFA Ranking</h3>
+            <p>{{ team["fifa_ranking"] if team["fifa_ranking"] else "—" }}</p>
+        </div>
+
+        <div class="info-card">
+            <i class="fa-solid fa-trophy"></i>
+            <h3>World Cup Titles</h3>
+            <p>{{ team["titles"] if team["titles"] else 0 }}</p>
+        </div>
+
+        <div class="info-card">
+            <i class="fa-solid fa-calendar-check"></i>
+            <h3>Last Won</h3>
+            <p>{{ team["last_won"] if team["last_won"] else "—" }}</p>
+        </div>
+
+        <div class="info-card">
+            <i class="fa-solid fa-flag"></i>
+            <h3>Confederation</h3>
+            <p>{{ team["confederation"] }}</p>
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

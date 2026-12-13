@@ -1,68 +1,53 @@
-
-/* ========================================
-   WORLD CUP MATCHES PAGE
-======================================== */
-
-* {
-    box-sizing: border-box;
-}
-
-body {
-    background-color: #091120;
-    color: #ffffff;
+/* General page styling */
+html, body {
+    margin: 0;
+    padding: 0;
+    background-color: #040d1f;
+    color: white;
     font-family: Arial, sans-serif;
 }
 
-/* Active navigation link */
-
-.nav-links a[href="/matches"] {
-    color: #ddb968;
+* {
+    box-sizing: border-box;
+   
 }
 
-/* ========================================
-   STADIUM BANNER
-======================================== */
+.container:has(.banner) {
+    margin-top: 0;
+}
 
+/* Stadium banner */
 .banner {
-    width: 100%;
-    height: auto;
-    position: relative;
-    overflow: hidden;
-    margin: 0 0 35px;
-    padding: 0;
-    border-radius: 14px;
-    border: 1px solid #263d55;
+    width: 100vw;
+    margin-left: calc(50% - 50vw);
+    margin-right: calc(50% - 50vw);
+    padding-top: 0px;
+    border-radius: 0;
+    padding-bottom: 20px;
 }
 
 .banner img {
     display: block;
     width: 100%;
-    height: auto;
-    object-fit: contain;
-    padding: 0;
+    height: 380px;
+    object-fit: cover;
+    object-position: 50% 80%;
+    padding-top: 0;
+    border-bottom: 1px solid #ddb968;
 }
 
 .banner-text {
     position: absolute;
-    top: 50%;
-    left: 6%;
+    top: 45%;
+    left: 3%;
     transform: translateY(-50%);
-    color: #ffffff;
+    color: white;
 }
 
 .banner-text h1 {
-    color: #ffffff;
-    font-size: clamp(24px, 3.5vw, 48px);
-    font-weight: 800;
+    font-size: 40px;
     margin: 0 0 15px;
-    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
-}
-
-.banner-text p {
-    color: #ffffff;
-    font-size: 18px;
-    margin: 6px 0;
-    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+    color: white;
 }
 
 /* ========================================
@@ -147,7 +132,7 @@ body {
     flex-wrap: wrap;
     gap: 15px;
     padding: 22px;
-    background-color: #10243a;
+    background-color: #06142e;
     border: 1px solid #263d55;
     border-radius: 14px;
     margin-bottom: 25px;
@@ -155,7 +140,7 @@ body {
 
 .match-filters input,
 .match-filters select {
-    background-color: #061426;
+    background-color: #06142e;
     color: #ffffff;
     border: 1px solid #263d55;
     border-radius: 8px;
@@ -186,7 +171,7 @@ body {
 }
 
 #clearFilters {
-    background-color: #ddb968;
+    background-color: #D4AF37;
     color: #061426;
     border: none;
     border-radius: 8px;
@@ -197,7 +182,7 @@ body {
 }
 
 #clearFilters:hover {
-    background-color: #f0d18b;
+    background-color: #f3ad0a;
 }
 
 /* ========================================
@@ -229,7 +214,7 @@ body {
 .match-card {
     background: linear-gradient(
         145deg,
-        #10243a,
+        #06142e,
         #0d1e31
     );
     border: 1px solid #263d55;

@@ -214,7 +214,6 @@
         const winner = winnerFilter.value;
 
         filteredCards = cards.filter(card => {
-
             const year = Number(card.dataset.year);
             const hostCountry = card.dataset.host;
             const champion = card.dataset.winner;
@@ -234,10 +233,7 @@
             const matchesWinner =
                 winner === "" || champion === winner;
 
-            return matchesSearch &&
-                   matchesDecade &&
-                   matchesHost &&
-                   matchesWinner;
+            return matchesSearch && matchesDecade && matchesHost && matchesWinner;
 
         });
 
