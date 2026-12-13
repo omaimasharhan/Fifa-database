@@ -86,7 +86,7 @@
                         data-position="{{ row['player_position'] or '' }}">
 
                         <td class="player-name">
-                            <a href="{{ url_for('player_details', player_id=row['player_id']) }}">
+                            <a href="{{ url_for('player_statistics', player_id=row['player_id']) }}">
                                 {{ row["first_name"] }}
                                 {{ row["last_name"] }}
                             </a>
